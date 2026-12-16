@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prajwal S – Professional Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --------------------------------------------------------------
+       CSS Variables & Base
+       -------------------------------------------------------------- */
+    :root {
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --bg-dark: #0f0f23;
+      --bg-medium: #1e1e33;
+      --text-primary: #f1f1f1;
+      --text-secondary: #a3a3a3;
+      --accent: #f472b6;
+      --mouse-x: 0deg;
+      --mouse-y: 0deg;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-dark);
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; }
+
+    /* --------------------------------------------------------------
+       Header / Navigation
+       -------------------------------------------------------------- */
+    header {
+      position: fixed; top: 0; width: 100%;
+      background: rgba(15,15,35,0.8); backdrop-filter: blur(10px);
+      z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: var(--text-secondary); font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* --------------------------------------------------------------
+       Hero / Mouse‑tilt effect
+       -------------------------------------------------------------- */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 2rem 2rem; position: relative; }
+    .hero-content { max-width: 800px; }
+    .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1rem; }
+    .hero h1 .name { color: var(--primary); font-weight: 700; }
+    .hero .subtitle { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem; }
+    .cta-buttons { display: flex; gap: 1rem; margin-top: 2rem; }
+    .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px; font-weight: 500; transition: all 0.3s; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+    .btn-secondary { background: transparent; border: 2px solid var(--text-secondary); color: var(--text-secondary); }
+    .btn-secondary:hover { background: var(--text-secondary); color: var(--bg-dark); }
+
+    .hero-image { flex: 1; text-align: right; transition: transform 0.1s ease-out; }
+    .hero-image svg { width: 300px; height: 300px; }
+    .hero-image:hover { transform: perspective(400px) rotateX(var(--mouse-y)) rotateY(var(--mouse-x)); }
+
+    /* --------------------------------------------------------------
+       Sections
+       -------------------------------------------------------------- */
+    section { max-width: 1200px; margin: 6rem auto; padding: 0 2rem; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; display: inline-block; position: relative; }
+    .section-header h2::after { content: ''; position: absolute; bottom: -0.5rem; left: 50%; transform: translateX(-50%); width: 50px; height: 3px; background: var(--primary); }
+
+    /* About */
+    .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-text p { margin-bottom: 1.5rem; color: var(--text-secondary); }
+    .about-stats { display: flex; gap: 2rem; margin-top: 2rem; }
+    .stat { text-align: center; }
+    .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+    .stat-label { color: var(--text-secondary); font-size: 0.875rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .skill-card { text-align: center; padding: 1.5rem; background: var(--bg-medium); border-radius: 8px; transition: transform 0.3s; }
+    .skill-card:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 12px 30px rgba(99,102,241,0.4); }
+    .skill-card h3 { margin-bottom: 1rem; font-size: 1.25rem; }
+    .skill-bar { height: 8px; background: var(--bg-dark); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+    .skill-progress { height: 100%; background: var(--primary); width: 0%; transition: width 1s ease-out; }
+
+    /* Experience */
+    .experience-list { margin-top: 2rem; }
+    .experience-card { background: var(--bg-medium); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .experience-card h3 { margin-bottom: 0.5rem; color: var(--primary-light); }
+    .experience-card .period { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem; }
+
+    /* Objectives */
+    .objectives-list { margin-top: 2rem; }
+    .objective-item { margin-bottom: 0.75rem; display: flex; align-items: baseline; }
+    .objective-item .check-icon { color: var(--primary); margin-right: 0.5rem; font-size: 1.1rem; }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .project-card { background: var(--bg-medium); border-radius: 8px; padding: 2rem; transition: transform 0.3s; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+    .project-card h3 { margin-bottom: 0.5rem; }
+    .project-card p { color: var(--text-secondary); font-size: 0.875rem; }
+    .project-card .project-tags { margin-top: 0.5rem; }
+    .project-card .project-tags .tag { display: inline-block; background: var(--primary); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; margin-right: 0.3rem; margin-bottom: 0.3rem; }
+
+    /* Footer */
+    footer { background: var(--bg-medium); padding: 3rem 2rem; margin-top: 6rem; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: var(--text-secondary); font-size: 0.875rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--primary); }
+    .copyright { margin-top: 2rem; color: var(--text-secondary); font-size: 0.875rem; text-align: center; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .nav-links { display: none; }
+      .about-content { grid-template-columns: 1fr; }
+      .about-stats { justify-content: center; }
+      .footer-content { flex-direction: column; gap: 2rem; text-align: center; }
+    }
+  /* ---------- Dynamic background gradient ---------- */
+  body {
+    background: linear-gradient(135deg, #1e1e33 0%, #0f0f23 100%);
+    background-size: 400% 400%;
+    animation: bgGradient 20s ease infinite;
+  }
+  @keyframes bgGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------- Subtle floating orbs ---------- */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: float 20s infinite ease-in-out;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+  }
+
+  /* ---------- Mouse-following accent ---------- */
+  .mouse-accent {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: var(--primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.4;
+    transition: width 0.2s, height 0.2s;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Photo -->
+  <div style="text-align:center;margin:2rem 0;">
+    <img src="https://via.placeholder.com/150?text=Prajwal" alt="Prajwal S" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #6366f1;">
+  </div>
+
+  <!-- React root -->
+  <div id="root"></div>
+
+  <!-- React & ReactDOM from CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- ==================== Data (from your resume) ==================== -->
+  <script>
+    // ---------- About ----------
+    const aboutData = {
+      name: "Prajwal S",
+      tagline: "Results‑driven IT professional | CloudOps & Software Engineering",
+      description:
+        "I build accessible, performant, and beautiful web interfaces. I love turning complex requirements into simple, elegant user experiences. Currently mastering advanced React patterns, TypeScript, and modern CSS techniques. Always exploring new tools and frameworks to improve my workflow.",
+      stats: [
+        { number: "5", label: "Projects Delivered" },
+        { number: "2", label: "Years Experience" },
+        { number: "4.8", label: "Client Rating" },
+      ],
+    };
+
+    // ---------- Skills ----------
+    const skillsData = [
+      { name: "HTML5", proficiency: 85 },
+      { name: "CSS3 / SASS", proficiency: 80 },
+      { name: "JavaScript (ES6+)", proficiency: 75 },
+      { name: "React.js (basics)", proficiency: 70 },
+      { name: "TypeScript", proficiency: 65 },
+      { name: "Java & Spring Boot", proficiency: 80 },
+      { name: "Python", proficiency: 70 },
+      { name: "MySQL", proficiency: 75 },
+      { name: "Linux System Administration", proficiency: 80 },
+      { name: "Git & GitHub", proficiency: 85 },
+      { name: "Docker (basics)", proficiency: 60 },
+      { name: "Kubernetes (basics)", proficiency: 55 },
+      { name: "AWS (EC2, S3, VPC, IAM)", proficiency: 80 },
+      { name: "Cloudflare", proficiency: 60 },
+      { name: "Terraform (basics)", proficiency: 50 },
+      { name: "AI‑Assisted Development (Claude, VS Code)", proficiency: 65 },
+    ];
+
+    // ---------- Experience ----------
+    const experienceData = [
+      {
+        title: "Network and Software Engineer",
+        company: "QONG Systems",
+        period: "Sept 2026 – Present",
+        points: [
+          "Handle day‑to‑day cloud operations and infrastructure management across AWS services (EC2, S3, Elastic IPs, VPC, IAM) and Cloudflare configurations.",
+          "Assist in managing cloud infrastructure, configurations, and operational requirements to support the company's product and services.",
+          "Contribute to the development of QONG Studio, the company's product, using AI‑assisted development tools such as Claude and VS Code.",
+          "Worked with GitHub Actions to configure and manage development workflows, using Claude for AI‑assisted workflow creation and modifications.",
+          "Participate in client meetings, communicate technical information, address client queries, and deliver product presentations to demonstrate QONG Studio's features and capabilities.",
+        ],
+      },
+      {
+        title: "Trainee Accessibility Tester",
+        company: "Barrier Break",
+        period: "Jun 2025 – Feb 2026",
+        points: [
+          "Performed web, PDF, and Word document accessibility testing as per WCAG guidelines, using NVDA and JAWS screen readers.",
+          "Identified and reported defects using Excel and Jira, while developing communication and collaboration skills through team meetings and discussions.",
+        ],
+      },
+    ];
+
+    // ---------- Objectives ----------
+    const objectivesData = [
+      "Results‑driven IT professional with experience in AWS cloud operations, software development, and infrastructure management.",
+      "Skilled in Java, MySQL, Linux, Git, and cloud technologies, with strong problem‑solving and communication skills.",
+      "Eager to apply technical knowledge and gain further expertise in CloudOps and software engineering.",
+    ];
+
+    // ---------- Projects ----------
+    const projectsData = [
+      {
+        title: "Student Information Management Application",
+        description:
+          "Developed a student management application using Java, Spring Boot, React.js, and REST APIs, supporting CRUD operations. Deployed the application on an AWS EC2 Linux instance, gaining hands‑on experience with cloud hosting and application deployment.",
+        tags: ["Java", "Spring Boot", "React.js", "MySQL", "AWS EC2", "Linux", "REST APIs"],
+        link: "https://github.com/prajwal/student-info-mgmt",
+      },
+      {
+        title: "Event Management System",
+        description:
+          "Developed a dynamic web‑based application for booking and managing events, including features like event listing, booking, and user registration. Utilized Java Servlets and JSP to handle server‑side logic, ensuring smooth request handling and response generation. Connected the application to a MySQL database using JDBC for real‑time data storage and retrieval of user and event details.",
+        tags: ["Java", "Servlet", "JSP", "JDBC", "MySQL", "HTML", "CSS"],
+        link: "https://github.com/prajwal/event-management-system",
+      },
+    ];
+
+    // ---------- Contact ----------
+    const contactData = {
+      phone: "+91 7619698998",
+      email: "prajwalgowda427@gmail.com",
+      location: "Bangalore, Karnataka",
+    };
+  </script>
+
+  <!-- ==================== React Components ==================== -->
+
+  <script>
+    // ---------- Header ----------
+    function Header() {
+      const li = (text, href) =>
+        React.createElement("li", { className: "nav-links a" },
+          React.createElement("a", { href: href }, text));
+      const navLinks = [
+        li("About", "#about"),
+        li("Skills", "#skills"),
+        li("Experience", "#experience"),
+        li("Objectives", "#objectives"),
+        li("Projects", "#projects"),
+        li("Contact", "#contact"),
+      ];
+      const ul = React.createElement("ul", { className: "nav-links" }, ...navLinks);
+      return React.createElement(
+        "header",
+        { className: "fixed top-0 w-full bg-[rgba(15,15,35,0.8)] backdrop-blur border-b border-white/10 z-50" },
+        React.createElement("div", { className: "logo" }, "Prajwal.dev"),
+        ul
+      );
+    }
+
+    // ---------- About Section ----------
+    function AboutSection() {
+      const statItem = (num, label) =>
+        React.createElement("div", { className: "stat" },
+          React.createElement("div", { className: "stat-number" }, num),
+          React.createElement("div", { className: "stat-label" }, label));
+      const stats = aboutData.stats.map((s) => statItem(s.number, s.label));
+      return React.createElement(
+        "section", { id: "about", className: "about" },
+        React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "About Me")),
+        React.createElement(
+          "div", { className: "about-content" },
+          React.createElement("div", { className: "about-text" }, [
+            React.createElement("h3", {}, aboutData.name),
+            React.createElement("p", {}, aboutData.tagline),
+            React.createElement("p", {}, aboutData.description),
+          ]),
+          React.createElement("div", { className: "about-stats" }, ...stats)
+        )
+      );
+    }
+
+    // ---------- Skills Section ----------
+    function SkillsSection() {
+      const skillCard = (skill) =>
+        React.createElement("div", { className: "skill-card" },
+          React.createElement("h3", {}, skill.name),
+          React.createElement("div", { className: "skill-bar" },
+            React.createElement("div", { className: "skill-progress", style: { width: `${skill.proficiency}%` } })));
+      const skillCards = skillsData.map(skillCard);
+      return React.createElement(
+        "section", { id: "skills", className: "skills" },
+        React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Skills")),
+        React.createElement("div", { className: "skills-grid" }, ...skillCards)
+      );
+    }
+
+    // ---------- Experience Section ----------
+    function ExperienceSection() {
+      const expCard = (exp) =>
+        React.createElement("div", { className: "experience-card" },
+          React.createElement("h3", {}, `${exp.title} at ${exp.company}`),
+          React.createElement("p", { className: "period" }, exp.period),
+          React.createElement("ul", null,
+            ...exp.points.map((p) => React.createElement("li", { key: p }, p))));
+      const expCards = experienceData.map(expCard);
+      return React.createElement(
+        "section", { id: "experience", className: "experience" },
+        React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Experience")),
+        React.createElement("div", { className: "experience-list" }, ...expCards)
+      );
+    }
+
+    // ---------- Objectives Section ----------
+    function ObjectivesSection() {
+      const objectiveItem = (text) =>
+        React.createElement("div", { className: "objective-item" },
+          React.createElement("span", { className: "check-icon" }, "✓ "),
+          React.createElement("span", {}, text));
+      const objectives = objectivesData.map(objectiveItem);
+      return React.createElement(
+        "section", { id: "objectives", className: "objectives" },
+        React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Objectives")),
+        React.createElement("div", { className: "objectives-list" }, ...objectives)
+      );
+    }
+
+    // ---------- Projects Section ----------
+    function ProjectsSection() {
+      const projectTag = (tag) =>
+        React.createElement("span", { className: "tag" }, tag);
+      const projectCard = (proj) =>
+        React.createElement("article", { className: "project-card" },
+          React.createElement("div", { className: "project-info" },
+            React.createElement("h3", {}, proj.title),
+            React.createElement("p", {}, proj.description),
+            React.createElement("div", { className: "project-tags" },
+              ...proj.tags.map(projectTag))),
+          React.createElement("div", { className: "project-link" },
+            React.createElement("a", { href: proj.link, target: "_blank", rel: "noopener" }, "View on GitHub")));
+      const projectCards = projectsData.map(projectCard);
+      return React.createElement(
+        "section", { id: "projects", className: "projects" },
+        React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Projects")),
+        React.createElement("div", { className: "projects-grid" }, ...projectCards)
+      );
+    }
+
+    // ---------- Contact Footer ----------
+    function ContactSection() {
+      const Li = (text, href) =>
+        React.createElement("li", null,
+          React.createElement("a", { href: href }, text));
+      return React.createElement(
+        "footer", { id: "contact" },
+        React.createElement("div", { className: "footer-content" },
+          React.createElement("div", { className: "footer-logo" }, "Prajwal.dev"),
+          React.createElement("ul", { className: "footer-links" },
+            Li("Phone", `tel:${contactData.phone}`),
+            Li("Email", `mailto:${contactData.email}`),
+            Li("Location", contactData.location)),
+          React.createElement("p", { className: "copyright" }, "2026 Prajwal S. All rights reserved."))
+        );
+    }
+
+    // ---------- Root App ----------
+    function App() {
+      return React.createElement("div", null,
+        React.createElement(Header),
+        React.createElement(AboutSection),
+        React.createElement(SkillsSection),
+        React.createElement(ExperienceSection),
+        React.createElement(ObjectivesSection),
+        React.createElement(ProjectsSection),
+        React.createElement(ContactSection));
+    }
+
+    // ---------- Mount ----------
+    if (typeof window !== "undefined") {
+      const rootEl = document.getElementById("root");
+      if (rootEl) {
+        ReactDOM.createRoot(rootEl).render(React.createElement(App));
+      }
+    }
+  </script>
+
+  <!-- ==================== Mouse‑tilt script ==================== -->
+  <script>
+    document.addEventListener("mousemove", (e) => {
+      const x = e.clientX / window.innerWidth - 0.5; // -0.5 → 0.5
+      const y = e.clientY / window.innerHeight - 0.5;
+      document.documentElement.style.setProperty("--mouse-x", x * 15 + "deg");
+      document.documentElement.style.setProperty("--mouse-y", y * -10 + "deg");
+    });
+  </script>
+
+  <!-- Orb backgrounds -->
+  <div class="orb" style="width: 250px; height: 250px; background: var(--primary); top: 15%; left: -10%; animation-delay: 0s;"></div>
+  <div class="orb" style="width: 200px; height: 200px; background: var(--accent); bottom: 10%; right: -15%; animation-delay: 7s;"></div>
+
+  <!-- Mouse-following accent circle -->
+  <div class="mouse-accent" id="mouseAccent"></div>
+
+  <script>
+    // Position the mouse-accent circle following the cursor
+    const accent = document.getElementById('mouseAccent');
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      accent.style.left = (x - 15) + 'px'; // offset half width
+      accent.style.top = (y - 15) + 'px';  // offset half height
+    });
+  </script>
+
+</body>
+</html>
+---end of file---
