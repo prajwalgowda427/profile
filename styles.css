@@ -134,13 +134,21 @@ ul { list-style:none; }
   border-radius: 50%;
   pointer-events: none;
   z-index: -1;
-  animation: floatParticle 12s infinite linear;
+  animation: floatParticle 10s linear infinite;
 }
 @keyframes floatParticle {
-  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.6; }
-  90% { opacity: 0.6; }
-  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.6; }
+  85%  { opacity: 0.6; }
+  100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
+}
+
+/* Continuous particle spawning so bubbles never disappear */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* ---------- Hero Image Tilt ---------- */
@@ -159,6 +167,7 @@ ul { list-style:none; }
 .about-photo {
   width: 360px;
   height: 360px;
+  margin-top: -1rem;
   overflow: hidden;
   border-radius: 50%;
   border: 4px solid var(--primary);

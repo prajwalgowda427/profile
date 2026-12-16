@@ -259,23 +259,34 @@ if (typeof window !== "undefined") {
     glow.style.top = e.clientY + 'px';
   });
 
-  // ---------- Floating particles ----------
+  // ---------- Floating particles (continuous stream) ----------
   const particleContainer = document.getElementById('particles');
-  const particleCount = 25;
-  for (let i = 0; i < particleCount; i++) {
+
+  function spawnParticle() {
     const p = document.createElement('div');
     p.className = 'particle';
     const size = Math.random() * 6 + 2;
     p.style.width = size + 'px';
     p.style.height = size + 'px';
     p.style.left = Math.random() * 100 + 'vw';
-    p.style.top = Math.random() * 100 + 'vh';
+    p.style.top = '110vh';
     p.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)';
     p.style.opacity = Math.random() * 0.5 + 0.1;
-    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
-    p.style.animationDelay = (Math.random() * 5) + 's';
+    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.animationDelay = '0s';
     particleContainer.appendChild(p);
+
+    // Remove particle after animation completes
+    setTimeout(() => {
+      if (p.parentNode) p.remove();
+    }, 10000);
   }
+
+  // Initial batch
+  for (let i = 0; i < 15; i++) spawnParticle();
+
+  // Continuous spawning every 400ms so bubbles never disappear
+  setInterval(spawnParticle, 400);
 
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {
