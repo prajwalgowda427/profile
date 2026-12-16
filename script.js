@@ -1,4 +1,4 @@
-// Data for the profile
+// Data for the profile – plain objects, no JSX
 const aboutData = {
   name: "Prajwal",
   tagline: "Frontend Developer | React Enthusiast | Problem Solver",
@@ -29,7 +29,7 @@ const experienceData = [
     period: "Jan 2024 – Present",
     points: [
       "Developed responsive web applications using React and TypeScript.",
-      "Collaborated with UX/UI designers to implement pixel-perfect interfaces.",
+      "Collaborated with UX/UI designers to implement pixel‑perfect interfaces.",
       "Optimized application performance, reducing load time by 30%.",
       "Implemented CI/CD pipelines using GitHub Actions.",
     ],
@@ -76,188 +76,240 @@ const projectsData = [
   },
 ];
 
-// React Components
+/* ------------------------------------------------------------------ *
+ *  Helper functions that use React.createElement instead of JSX       *
+ * ------------------------------------------------------------------ */
+
 function Header() {
-  return (
-    <header>
-      <nav>
-        <div className="logo">Prajwal.dev</div>
-        <ul className="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#objectives">Objectives</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+  const li = (text, href) =>
+    React.createElement(
+      "li",
+      { className: "nav-links a" },
+      React.createElement("a", { href: href }, text)
+    );
+
+  const navLinks = [
+    li("About", "#about"),
+    li("Skills", "#skills"),
+    li("Experience", "#experience"),
+    li("Objectives", "#objectives"),
+    li("Projects", "#projects"),
+    li("Contact", "#contact"),
+  ];
+
+  const ul = React.createElement("ul", { className: "nav-links" }, ...navLinks);
+
+  return React.createElement(
+    "header",
+    { className: "fixed top-0 w-full bg-[rgba(15,15,35,0.8)] backdrop-blur border-b border-white/10 z-50" },
+    React.createElement("div", { className: "logo" }, "Prajwal.dev"),
+    ul
   );
 }
 
 function AboutSection() {
-  return (
-    <section id="about" className="about">
-      <div className="section-header">
-        <h2>About Me</h2>
-      </div>
-      <div className="about-content">
-        <div className="about-text">
-          <h3>{aboutData.name}</h3>
-          <p>{aboutData.tagline}</p>
-          <p>{aboutData.description}</p>
-        </div>
-        <div className="about-stats">
-          {aboutData.stats.map((stat, idx) => (
-            <div key={idx} className="stat">
-              <div className="stat-number">{stat.number}</div>
-              <div className="stat-label">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+  const statItem = (num, label) =>
+    React.createElement(
+      "div",
+      { className: "stat" },
+      React.createElement("div", { className: "stat-number" }, num),
+      React.createElement("div", { className: "stat-label" }, label)
+    );
+
+  const stats = aboutData.stats.map((s) => statItem(s.number, s.label));
+
+  return React.createElement(
+    "section",
+    { id: "about", className: "about" },
+    React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "About Me")),
+    React.createElement(
+      "div",
+      { className: "about-content" },
+      React.createElement("div", { className: "about-text" }, [
+        React.createElement("h3", {}, aboutData.name),
+        React.createElement("p", {}, aboutData.tagline),
+        React.createElement("p", {}, aboutData.description),
+      ]),
+      React.createElement("div", { className: "about-stats" }, ...stats)
+    )
   );
 }
 
 function SkillsSection() {
-  return (
-    <section id="skills" className="skills">
-      <div className="section-header">
-        <h2>Skills</h2>
-      </div>
-      <div className="skills-grid">
-        {skillsData.map((skill, idx) => (
-          <div key={idx} className="skill-card">
-            <h3>{skill.name}</h3>
-            <div className="skill-bar">
-              <div
-                className="skill-progress"
-                style={{ width: `${skill.proficiency}%` }}
-              ></div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+  const skillCard = (skill) =>
+    React.createElement(
+      "div",
+      { className: "skill-card" },
+      React.createElement("h3", {}, skill.name),
+      React.createElement(
+        "div",
+        { className: "skill-bar" },
+        React.createElement("div", {
+          className: "skill-progress",
+          style: { width: `${skill.proficiency}%` },
+        })
+      )
+    );
+
+  const skillCards = skillsData.map(skillCard);
+
+  return React.createElement(
+    "section",
+    { id: "skills", className: "skills" },
+    React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Skills")),
+    React.createElement("div", { className: "skills-grid" }, ...skillCards)
   );
 }
 
 function ExperienceSection() {
-  return (
-    <section id="experience" className="experience">
-      <div className="section-header">
-        <h2>Experience</h2>
-      </div>
-      <div className="experience-list">
-        {experienceData.map((exp, idx) => (
-          <div key={idx} className="experience-card">
-            <h3>{exp.title} at {exp.company}</h3>
-            <p className="period">{exp.period}</p>
-            <ul>
-              {exp.points.map((point, i) => (
-                <li key={i}>{point}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+  const expCard = (exp) =>
+    React.createElement(
+      "div",
+      { className: "experience-card" },
+      React.createElement("h3", {}, `${exp.title} at ${exp.company}`),
+      React.createElement("p", { className: "period" }, exp.period),
+      React.createElement(
+        "ul",
+        null,
+        ...exp.points.map((p) =>
+          React.createElement("li", { key: p }, p)
+        )
+      )
+    );
+
+  const expCards = experienceData.map(expCard);
+
+  return React.createElement(
+    "section",
+    { id: "experience", className: "experience" },
+    React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Experience")),
+    React.createElement("div", { className: "experience-list" }, ...expCards)
   );
 }
 
 function ObjectivesSection() {
-  return (
-    <section id="objectives" className="objectives">
-      <div className="section-header">
-        <h2>Objectives</h2>
-      </div>
-      <div className="objectives-list">
-        {objectivesData.map((obj, idx) => (
-          <div key={idx} className="objective-item">
-            <span className="check-icon">✓</span>{" "}
-            {obj}
-          </div>
-        ))}
-      </div>
-    </section>
+  const objectiveItem = (text) =>
+    React.createElement(
+      "div",
+      { className: "objective-item" },
+      React.createElement("span", { className: "check-icon" }, "✓ "),
+      React.createElement("span", {}, text)
+    );
+
+  const objectives = objectivesData.map(objectiveItem);
+
+  return React.createElement(
+    "section",
+    { id: "objectives", className: "objectives" },
+    React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Objectives")),
+    React.createElement("div", { className: "objectives-list" }, ...objectives)
   );
 }
 
 function ProjectsSection() {
-  return (
-    <section id="projects" className="projects">
-      <div className="section-header">
-        <h2>Projects</h2>
-      </div>
-      <div className="projects-grid">
-        {projectsData.map((proj, idx) => (
-          <article key={idx} className="project-card">
-            <div className="project-info">
-              <h3>{proj.title}</h3>
-              <p>{proj.description}</p>
-              <div className="project-tags">
-                {proj.tags.map((tag, i) => (
-                  <span key={i} className="tag">{tag}</span>
-                ))}
-              </div>
-            </div>
-            <div className="project-link">
-              <a href={proj.link} target="_blank" rel="noopener">
-                View on GitHub
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+  const projectTag = (tag) =>
+    React.createElement(
+      "span",
+      { className: "tag" },
+      tag
+    );
+
+  const projectCard = (proj) =>
+    React.createElement(
+      "article",
+      { className: "project-card" },
+      React.createElement(
+        "div",
+        { className: "project-info" },
+        React.createElement("h3", {}, proj.title),
+        React.createElement("p", {}, proj.description),
+        React.createElement(
+          "div",
+          { className: "project-tags" },
+          ...proj.tags.map(projectTag)
+        )
+      ),
+      React.createElement(
+        "div",
+        { className: "project-link" },
+        React.createElement(
+          "a",
+          { href: proj.link, target: "_blank", rel: "noopener" },
+          "View on GitHub"
+        )
+      )
+    );
+
+  const projectCards = projectsData.map(projectCard);
+
+  return React.createElement(
+    "section",
+    { id: "projects", className: "projects" },
+    React.createElement("div", { className: "section-header" }, React.createElement("h2", {}, "Projects")),
+    React.createElement("div", { className: "projects-grid" }, ...projectCards)
   );
 }
 
 function ContactSection() {
-  return (
-    <footer id="contact">
-      <div className="footer-content">
-        <div className="footer-logo">Prajwal.dev</div>
-        <ul className="footer-links">
-          <li>
-            <a href="mailto:prajwal@example.com">Email</a>
-          </li>
-          <li>
-            <a href="https://github.com/prajwal" target="_blank" rel="noopener">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href="https://linkedin.com/in/prajwal" target="_blank" rel="noopener">
-              LinkedIn
-            </a>
-          </li>
-        </ul>
-        <p className="copyright">2026 Prajwal. All rights reserved.</p>
-      </div>
-    </footer>
+  const Li = (text, href) =>
+    React.createElement(
+      "li",
+      null,
+      React.createElement("a", { href: href }, text)
+    );
+
+  return React.createElement(
+    "footer",
+    { id: "contact" },
+    React.createElement(
+      "div",
+      { className: "footer-content" },
+      React.createElement("div", { className: "footer-logo" }, "Prajwal.dev"),
+      React.createElement(
+        "ul",
+        { className: "footer-links" },
+        Li("Email", "mailto:prajwal@example.com"),
+        Li("GitHub", "https://github.com/prajwal"),
+        Li("LinkedIn", "https://linkedin.com/in/prajwal")
+      ),
+      React.createElement("p", { className: "copyright" }, "2026 Prajwal. All rights reserved.")
+    )
   );
 }
+
+/* ------------------------------------------------------------------ *
+ *  Root component – combines all sections                             *
+ * ------------------------------------------------------------------ */
 
 function App() {
-  return (
-    <div>
-      <Header />
-      <AboutSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <ObjectivesSection />
-      <ProjectsSection />
-      <ContactSection />
-    </div>
+  return React.createElement(
+    "div",
+    null,
+    React.createElement(Header),
+    React.createElement(AboutSection),
+    React.createElement(SkillsSection),
+    React.createElement(ExperienceSection),
+    React.createElement(ObjectivesSection),
+    React.createElement(ProjectsSection),
+    React.createElement(ContactSection)
   );
 }
 
-// Render the app
-if (typeof window !== "undefined" && window.root) {
-  const root = document.getElementById("root");
-  if (root) {
-    ReactDOM.createRoot(root).render(<App />);
+/* ------------------------------------------------------------------ *
+ *  Mount the app once the DOM is ready                                 *
+ * ------------------------------------------------------------------ */
+
+if (typeof window !== "undefined") {
+  const rootEl = document.getElementById("root");
+  if (rootEl) {
+    ReactDOM.createRoot(rootEl).render(React.createElement(App));
   }
 }
+
+// Mouse‑driven tilt for the whole profile
+document.addEventListener('mousemove', (e) => {
+  const x = e.clientX / window.innerWidth - 0.5; // -0.5 → 0.5
+  const y = e.clientY / window.innerHeight - 0.5;
+  document.documentElement.style.setProperty('--mouse-x', x * 15 + 'deg');
+  document.documentElement.style.setProperty('--mouse-y', y * -10 + 'deg');
+});

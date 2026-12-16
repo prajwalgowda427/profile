@@ -12,6 +12,8 @@
   --text-primary: #f1f1f1;
   --text-secondary: #a3a3a3;
   --accent: #f472b6;
+  --mouse-x: 0deg;
+  --mouse-y: 0deg;
 }
 
 body {
@@ -148,6 +150,13 @@ nav {
   height: 300px;
 }
 
+.hero-image {
+  transition: transform 0.1s ease-out;
+}
+.hero-image:hover {
+  transform: perspective(400px) rotateX(var(--mouse-y)) rotateY(var(--mouse-x));
+}
+
 section {
   max-width: 1200px;
   margin: 6rem auto;
@@ -227,7 +236,8 @@ section {
 }
 
 .skill-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
 }
 
 .skill-card h3 {
@@ -265,7 +275,8 @@ section {
 }
 
 .project-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
 }
 
 .project-card h3 {
