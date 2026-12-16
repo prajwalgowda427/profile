@@ -102,6 +102,7 @@
       margin: 0 auto;
       background: var(--primary);
       border-radius: 50%;
+      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -112,8 +113,8 @@
     .photo-circle svg { width: 150px; height: 150px; }
 
     /* ---------- Sections ---------- */
-    section { max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem; opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-    section.visible { opacity: 1; transform: translateY(0); }
+    section { max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem; opacity: 1; transform: translateY(0); transition: all 0.8s ease; }
+    section.revealed { transform: translateY(0); opacity: 1; }
     .section-header { text-align: center; margin-bottom: 3.5rem; }
     .section-header h2 {
       font-size: 2.25rem;
@@ -255,10 +256,7 @@
   <!-- Profile Photo -->
   <div class="photo-wrap">
     <div class="photo-circle">
-      <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="90" fill="var(--primary)"/>
-        <text x="100" y="110" text-anchor="middle" fill="#fff" font-size="34" dominant-baseline="middle">Prajwal S</text>
-      </svg>
+      <img src="./pictures/photo.jpg" alt="Prajwal S" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
     </div>
   </div>
 
@@ -516,7 +514,7 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          entry.target.classList.add('revealed');
           observer.unobserve(entry.target);
         }
       });
