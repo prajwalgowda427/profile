@@ -133,13 +133,13 @@ ul { list-style:none; }
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
   animation: floatParticle 10s linear infinite;
 }
 @keyframes floatParticle {
   0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-  15%  { opacity: 0.6; }
-  85%  { opacity: 0.6; }
+  20%  { opacity: 0.8; }
+  80%  { opacity: 0.8; }
   100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
 }
 
@@ -148,7 +148,7 @@ ul { list-style:none; }
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 /* ---------- Hero Image Tilt ---------- */

@@ -237,13 +237,13 @@
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
       animation: floatParticle 10s linear infinite;
     }
     @keyframes floatParticle {
       0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-      15%  { opacity: 0.6; }
-      85%  { opacity: 0.6; }
+      20%  { opacity: 0.8; }
+      80%  { opacity: 0.8; }
       100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
     }
 
@@ -252,7 +252,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
     }
 
     /* ---------- About ---------- */
@@ -659,24 +659,24 @@
   function spawnParticle() {
     const p = document.createElement('div');
     p.className = 'particle';
-    const size = Math.random() * 6 + 2;
+    const size = Math.random() * 8 + 4;
     p.style.width = size + 'px';
     p.style.height = size + 'px';
     p.style.left = Math.random() * 100 + 'vw';
     p.style.top = '110vh';
     p.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)';
-    p.style.opacity = Math.random() * 0.5 + 0.1;
-    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.opacity = Math.random() * 0.4 + 0.4;
+    p.style.animationDuration = (Math.random() * 6 + 4) + 's';
     p.style.animationDelay = '0s';
     particleContainer.appendChild(p);
 
     setTimeout(() => {
       if (p.parentNode) p.remove();
-    }, 10000);
+    }, 11000);
   }
 
-  for (let i = 0; i < 15; i++) spawnParticle();
-  setInterval(spawnParticle, 400);
+  for (let i = 0; i < 20; i++) spawnParticle();
+  setInterval(spawnParticle, 300);
 
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {

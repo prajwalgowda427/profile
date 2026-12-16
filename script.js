@@ -265,28 +265,27 @@ if (typeof window !== "undefined") {
   function spawnParticle() {
     const p = document.createElement('div');
     p.className = 'particle';
-    const size = Math.random() * 6 + 2;
+    const size = Math.random() * 8 + 4; // 4px to 12px
     p.style.width = size + 'px';
     p.style.height = size + 'px';
     p.style.left = Math.random() * 100 + 'vw';
     p.style.top = '110vh';
     p.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)';
-    p.style.opacity = Math.random() * 0.5 + 0.1;
-    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.opacity = Math.random() * 0.4 + 0.4; // 0.4 to 0.8
+    p.style.animationDuration = (Math.random() * 6 + 4) + 's'; // 4s to 10s
     p.style.animationDelay = '0s';
     particleContainer.appendChild(p);
 
-    // Remove particle after animation completes
     setTimeout(() => {
       if (p.parentNode) p.remove();
-    }, 10000);
+    }, 11000);
   }
 
   // Initial batch
-  for (let i = 0; i < 15; i++) spawnParticle();
+  for (let i = 0; i < 20; i++) spawnParticle();
 
-  // Continuous spawning every 400ms so bubbles never disappear
-  setInterval(spawnParticle, 400);
+  // Continuous spawning every 300ms so bubbles never disappear
+  setInterval(spawnParticle, 300);
 
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {
