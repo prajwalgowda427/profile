@@ -259,34 +259,6 @@ if (typeof window !== "undefined") {
     glow.style.top = e.clientY + 'px';
   });
 
-  // ---------- Floating particles (continuous stream) ----------
-  const particleContainer = document.getElementById('particles');
-
-  function spawnParticle() {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 8 + 4; // 4px to 12px
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.top = '110vh';
-    p.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)';
-    p.style.opacity = Math.random() * 0.4 + 0.4; // 0.4 to 0.8
-    p.style.animationDuration = (Math.random() * 6 + 4) + 's'; // 4s to 10s
-    p.style.animationDelay = '0s';
-    particleContainer.appendChild(p);
-
-    setTimeout(() => {
-      if (p.parentNode) p.remove();
-    }, 11000);
-  }
-
-  // Initial batch
-  for (let i = 0; i < 20; i++) spawnParticle();
-
-  // Continuous spawning every 300ms so bubbles never disappear
-  setInterval(spawnParticle, 300);
-
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

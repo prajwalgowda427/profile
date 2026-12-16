@@ -233,27 +233,20 @@
       transform: translateY(0);
     }
 
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      animation: floatParticle 10s linear infinite;
-    }
-    @keyframes floatParticle {
-      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-      20%  { opacity: 0.8; }
-      80%  { opacity: 0.8; }
-      100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
-    }
-
-    /* Continuous particle spawning so bubbles never disappear */
-    .particles {
+    /* ---------- Floating orbs ---------- */
+    .orb {
       position: fixed;
-      inset: 0;
+      border-radius: 50%;
+      filter: blur(80px);
       pointer-events: none;
-      z-index: 0;
+      animation: float 20s infinite ease-in-out;
     }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-30px) rotate(180deg); }
+    }
+    .orb-1 { width: 200px; height: 200px; background: #6366f1; top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 150px; height: 150px; background: #f472b6; bottom: -50px; right: -50px; animation-delay: 5s; }
 
     /* ---------- About ---------- */
     .about-grid {
@@ -390,7 +383,8 @@
     <div class="blob blob-3"></div>
     <div class="conic-glow"></div>
     <div class="dots-bg"></div>
-    <div class="particles" id="particles"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
   </div>
 
   <!-- React Root -->
@@ -652,31 +646,6 @@
     glow.style.left = e.clientX + 'px';
     glow.style.top = e.clientY + 'px';
   });
-
-  // ---------- Floating particles (continuous stream) ----------
-  const particleContainer = document.getElementById('particles');
-
-  function spawnParticle() {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 8 + 4;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.top = '110vh';
-    p.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)';
-    p.style.opacity = Math.random() * 0.4 + 0.4;
-    p.style.animationDuration = (Math.random() * 6 + 4) + 's';
-    p.style.animationDelay = '0s';
-    particleContainer.appendChild(p);
-
-    setTimeout(() => {
-      if (p.parentNode) p.remove();
-    }, 11000);
-  }
-
-  for (let i = 0; i < 20; i++) spawnParticle();
-  setInterval(spawnParticle, 300);
 
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {
