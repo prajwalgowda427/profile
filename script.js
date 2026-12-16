@@ -1,7 +1,7 @@
 // Data for the profile – plain objects, no JSX
 const aboutData = {
-  name: "Prajwal",
-  tagline: "Frontend Developer | React Enthusiast | Problem Solver",
+  name: "Prajwal S",
+  tagline: "Results‑driven IT professional | CloudOps & Software Engineering",
   description:
     "I build accessible, performant, and beautiful web interfaces. I love turning complex requirements into simple, elegant user experiences. Currently mastering advanced React patterns, TypeScript, and modern CSS techniques. Always exploring new tools and frameworks to improve my workflow.",
   stats: [
@@ -12,67 +12,68 @@ const aboutData = {
 };
 
 const skillsData = [
-  { name: "HTML5", proficiency: 90 },
-  { name: "CSS3 / SASS", proficiency: 85 },
-  { name: "JavaScript (ES6+)", proficiency: 80 },
-  { name: "React & React Hooks", proficiency: 75 },
-  { name: "TypeScript", proficiency: 70 },
-  { name: "Responsive Design", proficiency: 80 },
-  { name: "Git & Version Control", proficiency: 80 },
-  { name: "CSS Animations", proficiency: 65 },
+  { name: "HTML5", proficiency: 85 },
+  { name: "CSS3 / SASS", proficiency: 80 },
+  { name: "JavaScript (ES6+)", proficiency: 75 },
+  { name: "React.js (basics)", proficiency: 70 },
+  { name: "TypeScript", proficiency: 65 },
+  { name: "Java & Spring Boot", proficiency: 80 },
+  { name: "Python", proficiency: 70 },
+  { name: "MySQL", proficiency: 75 },
+  { name: "Linux System Administration", proficiency: 80 },
+  { name: "Git & GitHub", proficiency: 85 },
+  { name: "Docker (basics)", proficiency: 60 },
+  { name: "Kubernetes (basics)", proficiency: 55 },
+  { name: "AWS (EC2, S3, VPC, IAM)", proficiency: 80 },
+  { name: "Cloudflare", proficiency: 60 },
+  { name: "Terraform (basics)", proficiency: 50 },
+  { name: "AI‑Assisted Development (Claude, VS Code)", proficiency: 65 },
 ];
 
 const experienceData = [
   {
-    title: "Frontend Developer",
-    company: "Tech Solutions Inc.",
-    period: "Jan 2024 – Present",
+    title: "Network and Software Engineer",
+    company: "QONG Systems",
+    period: "Sept 2026 – Present",
     points: [
-      "Developed responsive web applications using React and TypeScript.",
-      "Collaborated with UX/UI designers to implement pixel‑perfect interfaces.",
-      "Optimized application performance, reducing load time by 30%.",
-      "Implemented CI/CD pipelines using GitHub Actions.",
+      "Handle day‑to‑day cloud operations and infrastructure management across AWS services (EC2, S3, Elastic IPs, VPC, IAM) and Cloudflare configurations.",
+      "Assist in managing cloud infrastructure, configurations, and operational requirements to support the company's product and services.",
+      "Contribute to the development of QONG Studio, the company's product, using AI‑assisted development tools such as Claude and VS Code.",
+      "Worked with GitHub Actions to configure and manage development workflows, using Claude for AI‑assisted workflow creation and modifications.",
+      "Participate in client meetings, communicate technical information, address client queries, and deliver product presentations to demonstrate QONG Studio's features and capabilities.",
     ],
   },
   {
-    title: "Junior Web Developer",
-    company: "StartUpXYZ",
-    period: "Jun 2022 – Dec 2023",
+    title: "Trainee Accessibility Tester",
+    company: "Barrier Break",
+    period: "Jun 2025 – Feb 2026",
     points: [
-      "Built and maintained company website and marketing landing pages.",
-      "Created interactive components with vanilla JavaScript and jQuery.",
-      "Assisted in migrating a legacy PHP application to a modern React stack.",
-      "Participated in code reviews and wrote unit tests using Jest.",
+      "Performed web, PDF, and Word document accessibility testing as per WCAG guidelines, using NVDA and JAWS screen readers.",
+      "Identified and reported defects using Excel and Jira, while developing communication and collaboration skills through team meetings and discussions.",
     ],
   },
 ];
 
 const objectivesData = [
-  "Deliver high‑quality, maintainable code that scales with the product.",
-  "Continuously learn emerging technologies and integrate them into practical solutions.",
-  "Mentor junior developers and share knowledge through code reviews and talks.",
-  "Contribute to open‑source projects and build a public portfolio of innovative experiments.",
-  "Focus on accessibility and performance to ensure optimal user experiences on all devices.",
+  "Results-driven IT professional with experience in AWS cloud operations, software development, and infrastructure management.",
+  "Skilled in Java, MySQL, Linux, Git, and cloud technologies, with strong problem‑solving and communication skills.",
+  "Eager to apply technical knowledge and gain further expertise in CloudOps and software engineering.",
 ];
 
 const projectsData = [
   {
-    title: "E‑Commerce Dashboard",
-    description: "A full‑stack dashboard for managing products, orders, and analytics built with React, TypeScript, and Chart.js.",
-    tags: ["React", "TypeScript", "Chart.js", "Node.js"],
-    link: "https://github.com/prajwal/ecommerce-dashboard",
+    title: "Student Information Management Application",
+    description:
+      "Developed a student management application using Java, Spring Boot, React.js, and REST APIs, supporting CRUD operations. Deployed the application on an AWS EC2 Linux instance, gaining hands‑on experience with cloud hosting and application deployment.",
+    tags: ["Java", "Spring Boot", "React.js", "MySQL", "AWS EC2", "Linux", "REST APIs"],
+    link: "https://github.com/prajwal/student-info-mgmt",
   },
   {
-    title: "Task Management App",
-    description: "A collaborative task manager with drag‑and‑drop functionality, real‑time updates using Socket.io, and user authentication.",
-    tags: ["React", "Socket.io", "Drag‑and‑Drop", "Auth0"],
-    link: "https://github.com/prajwal/task-manager",
-  },
-  {
-    title: "Portfolio Website",
-    description: "This very portfolio! A responsive, markdown‑driven site showcasing projects, skills, and blog posts.",
-    tags: ["React", "Markdown", "Vite", "CSS Animations"],
-    link: "https://github.com/prajwal/portfolio",
+    title: "Event Management System",
+    description:
+      "Developed a dynamic web‑based application for booking and managing events, including features like event listing, booking, and user registration. Utilized Java Servlets and JSP to handle server‑side logic, ensuring smooth request handling and response generation. Connected the application to a MySQL database using JDBC for real‑time data storage and retrieval of user and event details.",
+    tags: ["Java", "Servlet", "JSP", "JDBC", "MySQL", "HTML", "CSS"],
+    link: "https://github.com/prajwal/event-management-system",
   },
 ];
 
@@ -268,11 +269,11 @@ function ContactSection() {
       React.createElement(
         "ul",
         { className: "footer-links" },
-        Li("Email", "mailto:prajwal@example.com"),
-        Li("GitHub", "https://github.com/prajwal"),
-        Li("LinkedIn", "https://linkedin.com/in/prajwal")
+        Li("Phone", "tel:+91-7619698998"),
+        Li("Email", "mailto:prajwalgowda427@gmail.com"),
+        Li("Location", "Bangalore, Karnataka")
       ),
-      React.createElement("p", { className: "copyright" }, "2026 Prajwal. All rights reserved.")
+      React.createElement("p", { className: "copyright" }, "2026 Prajwal S. All rights reserved.")
     )
   );
 }
@@ -305,11 +306,3 @@ if (typeof window !== "undefined") {
     ReactDOM.createRoot(rootEl).render(React.createElement(App));
   }
 }
-
-// Mouse‑driven tilt for the whole profile
-document.addEventListener('mousemove', (e) => {
-  const x = e.clientX / window.innerWidth - 0.5; // -0.5 → 0.5
-  const y = e.clientY / window.innerHeight - 0.5;
-  document.documentElement.style.setProperty('--mouse-x', x * 15 + 'deg');
-  document.documentElement.style.setProperty('--mouse-y', y * -10 + 'deg');
-});
