@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prajwal's Professional Profile</title>
+  <title>Prajwal S – Professional Profile</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,15 +11,19 @@
 </head>
 <body>
 
-  <!-- Profile Photo -->
-  <div style="margin:2rem auto; background:#6366f1; border-radius:50%; width:200px; height:200px; display:flex; justify-content:center; align-items:center;">
-    <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="100" cy="100" r="90" fill="#6366f1"/>
-      <text x="100" y="110" text-anchor="middle" fill="#fff" font-size="35" dominant-baseline="middle">Prajwal S</text>
-    </svg>
+  <!-- Background -->
+  <div class="bg-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="conic-glow"></div>
+    <div class="dots-bg"></div>
+    <div class="particles" id="particles"></div>
   </div>
 
+  <!-- React Root -->
   <div id="root"></div>
+
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="script.js"></script>
