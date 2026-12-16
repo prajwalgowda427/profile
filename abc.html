@@ -10,17 +10,29 @@
   <style>
     /* ---------- Dynamic background gradient ---------- */
     body {
-      background: linear-gradient(135deg, #1e1e33 0%, #0f0f23 100%);
-      background-size: 400% 400%;
-      animation: bgGradient 20s ease infinite;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(99,102,241,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(244,114,182,0.15) 0%, transparent 50%),
+        linear-gradient(135deg, #1e1e33 0%, #0f0f23 100%);
+      background-size: 100% 100%, 100% 100%, 400% 400%;
+      animation: bgGradient 25s ease infinite, blobAnim 8s ease-in-out infinite alternate,
+        conicRot 6s linear infinite;
     }
     @keyframes bgGradient {
       0%   { background-position: 0% 50%; }
       50%  { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
+    @keyframes blobAnim {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(30px, 30px) scale(1.05); }
+    }
+    @keyframes conicRot {
+      0%   { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
 
-    /* ---------- Subtle floating orbs ---------- */
+    /* ---------- Floating orbs ---------- */
     .orb {
       position: fixed;
       border-radius: 50%;
@@ -32,6 +44,8 @@
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50%      { transform: translateY(-30px) rotate(180deg); }
     }
+    .orb-1 { width: 200px; height: 200px; background: #6366f1; top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 150px; height: 150px; background: #f472b6; bottom: -50px; right: -50px; animation-delay: 5s; }
 
     /* ---------- Mouse-following accent ---------- */
     .mouse-accent {
@@ -152,6 +166,9 @@
       <text x="100" y="110" text-anchor="middle" fill="#fff" font-size="35" dominant-baseline="middle">Prajwal S</text>
     </svg>
   </div>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
   <!-- React root -->
   <div id="root"></div>
