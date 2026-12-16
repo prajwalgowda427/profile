@@ -238,13 +238,21 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: -1;
-      animation: floatParticle 12s infinite linear;
+      animation: floatParticle 10s linear infinite;
     }
     @keyframes floatParticle {
-      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.6; }
-      90% { opacity: 0.6; }
-      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      15%  { opacity: 0.6; }
+      85%  { opacity: 0.6; }
+      100% { transform: translateY(-150px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Continuous particle spawning so bubbles never disappear */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
     }
 
     /* ---------- About ---------- */
@@ -259,6 +267,7 @@
     .about-photo {
       width: 360px;
       height: 360px;
+      margin-top: -1rem;
       overflow: hidden;
       border-radius: 50%;
       border: 4px solid var(--primary);
@@ -644,23 +653,30 @@
     glow.style.top = e.clientY + 'px';
   });
 
-  // ---------- Floating particles ----------
+  // ---------- Floating particles (continuous stream) ----------
   const particleContainer = document.getElementById('particles');
-  const particleCount = 25;
-  for (let i = 0; i < particleCount; i++) {
+
+  function spawnParticle() {
     const p = document.createElement('div');
     p.className = 'particle';
     const size = Math.random() * 6 + 2;
     p.style.width = size + 'px';
     p.style.height = size + 'px';
     p.style.left = Math.random() * 100 + 'vw';
-    p.style.top = Math.random() * 100 + 'vh';
+    p.style.top = '110vh';
     p.style.background = Math.random() > 0.5 ? 'var(--primary)' : 'var(--accent)';
     p.style.opacity = Math.random() * 0.5 + 0.1;
-    p.style.animationDuration = (Math.random() * 10 + 8) + 's';
-    p.style.animationDelay = (Math.random() * 5) + 's';
+    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.animationDelay = '0s';
     particleContainer.appendChild(p);
+
+    setTimeout(() => {
+      if (p.parentNode) p.remove();
+    }, 10000);
   }
+
+  for (let i = 0; i < 15; i++) spawnParticle();
+  setInterval(spawnParticle, 400);
 
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {
