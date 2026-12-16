@@ -199,11 +199,37 @@
     .hero-image svg { width: 100%; height: 100%; }
 
     /* ---------- About ---------- */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-    .about-text p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
-    .stats { display: flex; gap: 2rem; margin-top: 2rem; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .about-photo {
+      width: 300px;
+      height: 300px;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      box-shadow: 0 20px 40px -10px rgba(99,102,241,0.5);
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-info h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .about-info p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .stats { display: flex; gap: 2rem; margin-top: 1.5rem; }
     .stat { text-align: center; }
-    .stat .number { font-size: 2.5rem; font-weight: 800; color: var(--primary); display: block; }
+    .stat .number { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
     .stat .label { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
 
     /* ---------- Skills ---------- */
@@ -280,11 +306,20 @@
     .copyright { font-size: 0.85rem; color: var(--muted); }
 
     /* ---------- Mobile ---------- */
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .about-photo {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 1.5rem;
+      }
+      .about-info { text-align: center; }
+      .stats { justify-content: center; }
       .hero h1 { font-size: 2.5rem; }
       .nav-links { display: none; }
-      .about-grid { grid-template-columns: 1fr; }
-      .stats { justify-content: center; }
     }
   </style>
 </head>
@@ -297,13 +332,6 @@
     <div class="blob blob-3"></div>
     <div class="conic-glow"></div>
     <div class="dots-bg"></div>
-  </div>
-
-  <!-- Profile Photo -->
-  <div class="photo-wrap">
-    <div class="photo-circle">
-      <img src="./pictures/photo.jpg" alt="Prajwal S" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
-    </div>
   </div>
 
   <!-- React Root -->
@@ -402,26 +430,6 @@
 
   <!-- Components -->
   <script>
-    function Header() {
-      const li = (text, href) =>
-        React.createElement("li", null,
-          React.createElement("a", { href: href }, text));
-      const navLinks = [
-        li("About", "#about"),
-        li("Skills", "#skills"),
-        li("Experience", "#experience"),
-        li("Objectives", "#objectives"),
-        li("Projects", "#projects"),
-        li("Contact", "#contact"),
-      ];
-      return React.createElement(
-        "header",
-        null,
-        React.createElement("div", { className: "logo" }, "Prajwal.dev"),
-        React.createElement("ul", { className: "nav-links" }, ...navLinks)
-      );
-    }
-
     function AboutSection() {
       const statItem = (num, label) =>
         React.createElement("div", { className: "stat" },
@@ -435,12 +443,15 @@
           React.createElement("p", {}, "Frontend & CloudOps enthusiast building accessible, performant web experiences.")
         ),
         React.createElement("div", { className: "about-grid" },
-          React.createElement("div", { className: "about-text" },
-            React.createElement("h3", {}, aboutData.name),
-            React.createElement("p", {}, aboutData.tagline),
-            React.createElement("p", {}, aboutData.description)
+          React.createElement("div", { className: "about-photo" },
+            React.createElement("img", { src: "./pictures/photo.jpg", alt: "Prajwal S", style: { width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" } })
           ),
-          React.createElement("div", { className: "stats" }, ...stats)
+          React.createElement("div", { className: "about-info" },
+            React.createElement("h3", {}, aboutData.name),
+            React.createElement("p", { style: { fontSize: "1.25rem", color: "var(--primary)", fontWeight: "600" } }, aboutData.tagline),
+            React.createElement("p", {}, aboutData.description),
+            React.createElement("div", { className: "stats" }, ...stats)
+          )
         )
       );
     }
@@ -539,7 +550,6 @@
 
     function App() {
       return React.createElement("div", null,
-        React.createElement(Header),
         React.createElement(AboutSection),
         React.createElement(SkillsSection),
         React.createElement(ExperienceSection),
