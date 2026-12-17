@@ -1,18 +1,16 @@
 // Data for the profile – plain objects, no JSX
 const aboutData = {
   name: "Prajwal S",
-  tagline: "Cloud DevOps & Software Developer",
+  tagline: "Software Developer & IT Professional",
   description:
-    "I am a results-driven IT professional with hands-on experience in cloud operations, software development, and infrastructure management. I enjoy building clean, scalable web applications and managing cloud infrastructure across AWS, Linux, and modern DevOps tools. Passionate about learning new technologies and delivering reliable, user-focused solutions.",
+    "I am a results-driven IT professional with hands-on experience in software development, infrastructure management, and cloud technologies. I enjoy building clean, scalable web applications and working with modern development tools. Passionate about learning new technologies and delivering reliable, user-focused solutions.",
   education: {
     degree: "B.E – Electronics and Communication",
     college: "PES Institute of Technology and Management",
     cgpa: "7.65 / 10.00"
   },
   stats: [
-    { number: "3+", label: "Years Experience" },
-    { number: "5+", label: "Technologies Mastered" },
-    { number: "2", label: "Projects Delivered" },
+    { number: "1+", label: "Years Experience" },
   ],
 };
 
@@ -98,9 +96,9 @@ const trainingData = [
 ];
 
 const objectivesData = [
-  "Results-driven IT professional with experience in cloud operations, software development, and infrastructure management.",
+  "Results-driven IT professional with experience in software development, infrastructure management, and cloud technologies.",
   "Skilled in Java, MySQL, Linux, Git, and cloud technologies with strong problem-solving and communication skills.",
-  "Eager to apply technical knowledge and gain further expertise in Cloud DevOps and software engineering.",
+  "Eager to apply technical knowledge and gain further expertise in software engineering and cloud technologies.",
 ];
 
 const projectsData = [
