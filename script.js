@@ -11,6 +11,8 @@ const aboutData = {
   },
   stats: [
     { number: "1+", label: "Years Experience" },
+    { number: "2", label: "Projects Delivered" },
+    { number: "17", label: "Skills" },
   ],
 };
 
