@@ -41,7 +41,6 @@
       background: #0a0a0f;
     }
 
-    /* Gradient blobs that move slowly */
     .blob {
       position: absolute;
       border-radius: 50%;
@@ -68,7 +67,6 @@
       animation-delay: 10s;
     }
 
-    /* Floating small dots */
     .dots-bg {
       position: fixed;
       inset: 0;
@@ -81,7 +79,6 @@
       animation: dotsMove 40s linear infinite;
     }
 
-    /* Conic rotating glow */
     .conic-glow {
       position: fixed;
       inset: -20%;
@@ -93,7 +90,6 @@
       opacity: 0.6;
     }
 
-    /* ---------- Animations ---------- */
     @keyframes floatBlob {
       0%   { transform: translate(0, 0) scale(1); }
       50%  { transform: translate(30px, -20px) scale(1.1); }
@@ -107,96 +103,6 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
-    /* ---------- Header ---------- */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      padding: 1.25rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      background: rgba(10,10,15,0.7);
-      border-bottom: 1px solid var(--border);
-    }
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.5px;
-    }
-    .nav-links { display: flex; gap: 2.5rem; }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    .nav-links a:hover { color: var(--primary); }
-
-    /* ---------- Profile Photo ---------- */
-    .photo-wrap {
-      text-align: center;
-      margin: 3rem auto 1rem;
-    }
-    .photo-circle {
-      width: 200px;
-      height: 200px;
-      margin: 0 auto;
-      background: var(--primary);
-      border-radius: 50%;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 20px 40px -10px rgba(99,102,241,0.5);
-      transition: transform 0.4s ease;
-    }
-    .photo-circle:hover { transform: scale(1.05); }
-    .photo-circle svg { width: 150px; height: 150px; }
-
-    /* ---------- Sections ---------- */
-    section { max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem; opacity: 1; transform: translateY(0); transition: all 0.8s ease; }
-    section.revealed { transform: translateY(0); opacity: 1; }
-    .section-header { text-align: center; margin-bottom: 3.5rem; }
-    .section-header h2 {
-      font-size: 2.25rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.75rem;
-      display: inline-block;
-      position: relative;
-    }
-    .section-header h2::after {
-      content:''; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
-      width: 40px; height: 3px; background: var(--primary); border-radius: 2px;
-    }
-    .section-header p { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
-
-    /* ---------- Hero ---------- */
-    .hero { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8rem 1rem 4rem; }
-    .hero h1 { font-size: 3.5rem; line-height: 1.1; font-weight: 800; margin-bottom: 1rem; letter-spacing: -1px; }
-    .hero h1 .name { color: var(--primary); }
-    .hero .subtitle { font-size: 1.25rem; color: var(--muted); max-width: 600px; margin: 0 auto 2.5rem; }
-    .cta { display: flex; gap: 1rem; justify-content: center; }
-    .btn {
-      padding: 0.9rem 1.75rem;
-      border-radius: 0.75rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(99,102,241,0.4); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { color: var(--primary); border-color: var(--primary); }
-
-    /* ---------- Hero Image Tilt ---------- */
-    .hero-image { margin-top: 3rem; width: 300px; height: 300px; transition: transform 0.1s ease-out; }
-    .hero-image svg { width: 100%; height: 100%; }
 
     /* ---------- Extra Animations ---------- */
     @keyframes fillBar {
@@ -248,6 +154,28 @@
     .orb-1 { width: 200px; height: 200px; background: #6366f1; top: -100px; left: -100px; animation-delay: 0s; }
     .orb-2 { width: 150px; height: 150px; background: #f472b6; bottom: -50px; right: -50px; animation-delay: 5s; }
 
+    /* ---------- Hero Image Tilt ---------- */
+    .hero-image { margin-top: 3rem; width: 300px; height: 300px; transition: transform 0.1s ease-out; }
+    .hero-image svg { width: 100%; height: 100%; }
+
+    /* ---------- Sections ---------- */
+    section { max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem; opacity: 1; transform: translateY(0); transition: all 0.8s ease; }
+    section.revealed { transform: translateY(0); opacity: 1; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      position: relative;
+    }
+    .section-header h2::after {
+      content:''; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+      width: 40px; height: 3px; background: var(--primary); border-radius: 2px;
+    }
+    .section-header p { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
     /* ---------- About ---------- */
     .about-grid {
       display: grid;
@@ -278,6 +206,19 @@
       margin-bottom: 0.5rem;
     }
     .about-info p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .education-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .education-card h4 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .education-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.25rem; }
     .stats { display: flex; gap: 2rem; margin-top: 1.5rem; }
     .stat { text-align: center; }
     .stat .number { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
@@ -320,6 +261,30 @@
     .exp-card li { margin-bottom: 0.5rem; padding-left: 1rem; position: relative; }
     .exp-card li::before { content:''; position:absolute; left:0; top:0.75rem; width:4px; height:4px; background: var(--primary); border-radius:50%; }
 
+    /* ---------- Education ---------- */
+    .education-card.edu-full {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .education-card.edu-full h3 { font-size: 1.5rem; color: var(--text); margin-bottom: 0.5rem; }
+    .education-card.edu-full p { color: var(--muted); font-size: 1rem; margin-bottom: 0.25rem; }
+
+    /* ---------- Training ---------- */
+    .training-list { display: grid; gap: 2rem; }
+    .training-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+    }
+    .training-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 25px -10px rgba(99,102,241,0.2); }
+    .training-card h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 0.25rem; }
+    .training-card .period { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; display: block; }
+    .training-card ul { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+    .training-card li { margin-bottom: 0.5rem; padding-left: 1rem; position: relative; }
+    .training-card li::before { content:''; position:absolute; left:0; top:0.75rem; width:4px; height:4px; background: var(--primary); border-radius:50%; }
+
     /* ---------- Objectives ---------- */
     .objectives-list { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
     .objective-item { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 1rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
@@ -337,7 +302,8 @@
     }
     .project-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 20px 40px -10px rgba(99,102,241,0.3); }
     .project-body { padding: 1.75rem; }
-    .project-card h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 0.5rem; }
+    .project-card h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 0.25rem; }
+    .project-card .period { color: var(--primary); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.75rem; display: block; }
     .project-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6; }
     .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     .tag { font-size: 0.75rem; padding: 0.4rem 0.75rem; border-radius: 999px; background: rgba(99,102,241,0.1); color: var(--primary); border: 1px solid rgba(99,102,241,0.2); }
@@ -369,8 +335,7 @@
       }
       .about-info { text-align: center; }
       .stats { justify-content: center; }
-      .hero h1 { font-size: 2.5rem; }
-      .nav-links { display: none; }
+      .education-card.edu-full { width: 90%; }
     }
   </style>
 </head>
@@ -394,50 +359,59 @@
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 
-  <!-- Data -->
+  <!-- ==================== Data (from your resume) ==================== -->
   <script>
+    // ---------- About ----------
     const aboutData = {
       name: "Prajwal S",
-      tagline: "Results‑driven IT professional | CloudOps & Software Engineering",
+      tagline: "Cloud DevOps & Software Developer",
       description:
-        "I build accessible, performant, and beautiful web interfaces. I love turning complex requirements into simple, elegant user experiences. Currently mastering advanced React patterns, TypeScript, and modern CSS techniques.",
+        "I am a results-driven IT professional with hands-on experience in cloud operations, software development, and infrastructure management. I enjoy building clean, scalable web applications and managing cloud infrastructure across AWS, Linux, and modern DevOps tools. Passionate about learning new technologies and delivering reliable, user-focused solutions.",
+      education: {
+        degree: "B.E – Electronics and Communication",
+        college: "PES Institute of Technology and Management",
+        cgpa: "7.65 / 10.00"
+      },
       stats: [
-        { number: "5", label: "Projects Delivered" },
-        { number: "2", label: "Years Experience" },
-        { number: "4.8", label: "Client Rating" },
+        { number: "3+", label: "Years Experience" },
+        { number: "5+", label: "Technologies Mastered" },
+        { number: "2", label: "Projects Delivered" },
       ],
     };
 
+    // ---------- Skills ----------
     const skillsData = [
-      { name: "HTML5", proficiency: 85 },
-      { name: "CSS3 / SASS", proficiency: 80 },
-      { name: "JavaScript (ES6+)", proficiency: 75 },
-      { name: "React.js (basics)", proficiency: 70 },
-      { name: "TypeScript", proficiency: 65 },
-      { name: "Java & Spring Boot", proficiency: 80 },
-      { name: "Python", proficiency: 70 },
-      { name: "MySQL", proficiency: 75 },
-      { name: "Linux System Administration", proficiency: 80 },
-      { name: "Git & GitHub", proficiency: 85 },
-      { name: "Docker (basics)", proficiency: 60 },
-      { name: "Kubernetes (basics)", proficiency: 55 },
-      { name: "AWS (EC2, S3, VPC, IAM)", proficiency: 80 },
+      { name: "AWS (EC2, S3, VPC, IAM)", proficiency: 85 },
       { name: "Cloudflare", proficiency: 60 },
-      { name: "Terraform (basics)", proficiency: 50 },
-      { name: "AI‑Assisted Development", proficiency: 65 },
+      { name: "Linux System Administration", proficiency: 85 },
+      { name: "Windows", proficiency: 75 },
+      { name: "MySQL", proficiency: 75 },
+      { name: "Java", proficiency: 85 },
+      { name: "Python", proficiency: 70 },
+      { name: "Shell Scripting", proficiency: 60 },
+      { name: "Git & GitHub", proficiency: 85 },
+      { name: "Docker", proficiency: 65 },
+      { name: "Kubernetes (Basics)", proficiency: 55 },
+      { name: "Terraform (Basics)", proficiency: 50 },
+      { name: "Networking & DNS", proficiency: 75 },
+      { name: "AI‑Assisted Development (Claude, VS Code)", proficiency: 65 },
+      { name: "Spring Boot / J2EE", proficiency: 80 },
+      { name: "HTML5, CSS3, JavaScript", proficiency: 80 },
+      { name: "React.js (Basics)", proficiency: 70 },
     ];
 
+    // ---------- Experience ----------
     const experienceData = [
       {
         title: "Network and Software Engineer",
         company: "QONG Systems",
         period: "Sept 2026 – Present",
         points: [
-          "Handle day‑to‑day cloud operations and infrastructure management across AWS services (EC2, S3, Elastic IPs, VPC, IAM) and Cloudflare configurations.",
-          "Assist in managing cloud infrastructure, configurations, and operational requirements to support the company's product and services.",
-          "Contribute to the development of QONG Studio using AI‑assisted development tools such as Claude and VS Code.",
-          "Worked with GitHub Actions to configure and manage development workflows, using Claude for AI‑assisted workflow creation.",
-          "Participate in client meetings, communicate technical information, and deliver product presentations.",
+          "Handle day-to-day cloud operations and infrastructure management across AWS services including EC2, S3, Elastic IPs, VPC, IAM, and Cloudflare configurations.",
+          "Assist in managing cloud infrastructure, configurations, and operational requirements to support company products and services.",
+          "Contribute to the development of QONG Studio using AI-assisted development tools such as Claude and VS Code.",
+          "Worked with GitHub Actions to configure and manage development workflows using AI-assisted workflow creation.",
+          "Participate in client meetings, communicate technical information, address queries, and deliver product presentations.",
         ],
       },
       {
@@ -445,35 +419,79 @@
         company: "Barrier Break",
         period: "Jun 2025 – Feb 2026",
         points: [
-          "Performed web, PDF, and Word document accessibility testing as per WCAG guidelines, using NVDA and JAWS screen readers.",
-          "Identified and reported defects using Excel and Jira, while developing communication and collaboration skills.",
+          "Performed web, PDF, and Word document accessibility testing as per WCAG guidelines using NVDA and JAWS screen readers.",
+          "Identified and reported defects using Excel and Jira, developing communication and collaboration skills through team meetings.",
         ],
       },
     ];
 
-    const objectivesData = [
-      "Results‑driven IT professional with experience in AWS cloud operations, software development, and infrastructure management.",
-      "Skilled in Java, MySQL, Linux, Git, and cloud technologies, with strong problem‑solving and communication skills.",
-      "Eager to apply technical knowledge and gain further expertise in CloudOps and software engineering.",
+    // ---------- Education ----------
+    const educationData = {
+      degree: "B.E – Electronics and Communication",
+      college: "PES Institute of Technology and Management",
+      cgpa: "7.65 / 10.00",
+    };
+
+    // ---------- Training ----------
+    const trainingData = [
+      {
+        title: "DevOps Training – Tech with Nana (Self-Learning)",
+        period: "Jul 2026 – Present",
+        points: [
+          "Worked with Docker to build, manage, and run containerized applications.",
+          "Practiced Linux commands for file management and directory navigation to host a server.",
+          "Gained knowledge of CI/CD and workflow management.",
+          "Learning Kubernetes fundamentals and Terraform basics for container orchestration and infrastructure provisioning.",
+        ],
+      },
+      {
+        title: "Linux System Administration Training (Self-Learning)",
+        period: "Jul 2026 – Present",
+        points: [
+          "Learned Linux file system management, user administration, permissions, and package management.",
+          "Practiced basic Bash scripting, process management, and service configuration.",
+          "Gained hands-on experience with command-line operations and basic system troubleshooting.",
+          "Gained knowledge on Disk Management and System Administration events.",
+        ],
+      },
+      {
+        title: "Java Full Stack Development Training – Pentagon Space Training Institute",
+        period: "Jul 2024 – Jan 2025",
+        points: [
+          "Completed training in Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and React.js (basics).",
+          "Developed projects involving database connectivity, REST APIs, backend services, and responsive web applications.",
+        ],
+      },
     ];
 
+    // ---------- Objectives ----------
+    const objectivesData = [
+      "Results-driven IT professional with experience in cloud operations, software development, and infrastructure management.",
+      "Skilled in Java, MySQL, Linux, Git, and cloud technologies with strong problem-solving and communication skills.",
+      "Eager to apply technical knowledge and gain further expertise in Cloud DevOps and software engineering.",
+    ];
+
+    // ---------- Projects ----------
     const projectsData = [
       {
         title: "Student Information Management Application",
+        date: "May 2025",
         description:
-          "Developed a student management application using Java, Spring Boot, React.js, and REST APIs, supporting CRUD operations. Deployed on AWS EC2 Linux instance.",
-        tags: ["Java", "Spring Boot", "React.js", "MySQL", "AWS EC2", "Linux"],
+          "Developed a student management application using Java, Spring Boot, React.js, and REST APIs, supporting CRUD operations. Deployed the application on an AWS EC2 Linux instance, gaining hands-on experience with cloud hosting and application deployment.",
+        tags: ["Java", "Spring Boot", "React.js", "MySQL", "AWS EC2", "Linux", "REST APIs"],
         link: "https://github.com/prajwal/student-info-mgmt",
       },
       {
         title: "Event Management System",
+        date: "Nov 2024",
         description:
-          "Developed a dynamic web‑based application for booking and managing events using Java Servlets, JSP, and JDBC with MySQL database.",
+          "Developed a dynamic web-based application for booking and managing events, including event listing, booking, and user registration. Utilized Java Servlets and JSP for server-side logic and connected to a MySQL database using JDBC.",
         tags: ["Java", "Servlet", "JSP", "JDBC", "MySQL", "HTML", "CSS"],
         link: "https://github.com/prajwal/event-management-system",
       },
     ];
 
+    // ---------- Contact ----------
     const contactData = {
       phone: "+91 7619698998",
       email: "prajwalgowda427@gmail.com",
@@ -481,7 +499,8 @@
     };
   </script>
 
-  <!-- Components -->
+  <!-- ==================== React Components ==================== -->
+
   <script>
     function AboutSection() {
       const statItem = (num, label) =>
@@ -493,7 +512,7 @@
         "section", { id: "about", className: "about" },
         React.createElement("div", { className: "section-header" },
           React.createElement("h2", {}, "About Me"),
-          React.createElement("p", {}, "Frontend & CloudOps enthusiast building accessible, performant web experiences.")
+          React.createElement("p", {}, "Cloud DevOps & Software Developer building reliable, user-focused solutions.")
         ),
         React.createElement("div", { className: "about-grid" },
           React.createElement("div", { className: "about-photo" },
@@ -503,6 +522,12 @@
             React.createElement("h3", {}, aboutData.name),
             React.createElement("p", { style: { fontSize: "1.25rem", color: "var(--primary)", fontWeight: "600" } }, aboutData.tagline),
             React.createElement("p", {}, aboutData.description),
+            React.createElement("div", { className: "education-card" },
+              React.createElement("h4", {}, "Education"),
+              React.createElement("p", {}, aboutData.education.degree),
+              React.createElement("p", {}, aboutData.education.college),
+              React.createElement("p", {}, `CGPA: ${aboutData.education.cgpa}`)
+            ),
             React.createElement("div", { className: "stats" }, ...stats)
           )
         )
@@ -519,8 +544,8 @@
       return React.createElement(
         "section", { id: "skills", className: "skills" },
         React.createElement("div", { className: "section-header" },
-          React.createElement("h2", {}, "Skills"),
-          React.createElement("p", {}, "Technologies I work with daily and am actively learning.")
+          React.createElement("h2", {}, "Technical Skills"),
+          React.createElement("p", {}, "Cloud, DevOps, Programming, and Web technologies I work with.")
         ),
         React.createElement("div", { className: "skills-grid" }, ...skillCards)
       );
@@ -546,6 +571,40 @@
       );
     }
 
+    function EducationSection() {
+      return React.createElement(
+        "section", { id: "education", className: "education" },
+        React.createElement("div", { className: "section-header" },
+          React.createElement("h2", {}, "Education"),
+          React.createElement("p", {}, "Academic background and qualifications.")
+        ),
+        React.createElement("div", { className: "education-card edu-full" },
+          React.createElement("h3", {}, educationData.degree),
+          React.createElement("p", {}, educationData.college),
+          React.createElement("p", {}, `CGPA: ${educationData.cgpa}`)
+        )
+      );
+    }
+
+    function TrainingSection() {
+      const trainingCard = (train) =>
+        React.createElement("div", { className: "training-card" },
+          React.createElement("h3", {}, train.title),
+          React.createElement("p", { className: "period" }, train.period),
+          React.createElement("ul", null,
+            ...train.points.map((p) => React.createElement("li", { key: p }, p)))
+        );
+      const trainingCards = trainingData.map(trainingCard);
+      return React.createElement(
+        "section", { id: "training", className: "training" },
+        React.createElement("div", { className: "section-header" },
+          React.createElement("h2", {}, "Trainings & Certifications"),
+          React.createElement("p", {}, "Self-learning and professional development programs.")
+        ),
+        React.createElement("div", { className: "training-list" }, ...trainingCards)
+      );
+    }
+
     function ObjectivesSection() {
       const objectiveItem = (text) =>
         React.createElement("div", { className: "objective-item" },
@@ -556,7 +615,7 @@
         "section", { id: "objectives", className: "objectives" },
         React.createElement("div", { className: "section-header" },
           React.createElement("h2", {}, "Objectives"),
-          React.createElement("p", {}, "Goals I’m working toward in my career.")
+          React.createElement("p", {}, "Career goals I am working toward.")
         ),
         React.createElement("div", { className: "objectives-list" }, ...objectives)
       );
@@ -568,6 +627,7 @@
         React.createElement("article", { className: "project-card" },
           React.createElement("div", { className: "project-body" },
             React.createElement("h3", {}, proj.title),
+            React.createElement("span", { className: "period" }, proj.date),
             React.createElement("p", {}, proj.description),
             React.createElement("div", { className: "project-tags" }, ...proj.tags.map(projectTag)),
             React.createElement("div", { className: "project-link" },
@@ -580,7 +640,7 @@
         "section", { id: "projects", className: "projects" },
         React.createElement("div", { className: "section-header" },
           React.createElement("h2", {}, "Projects"),
-          React.createElement("p", {}, "Selected work showcasing full‑stack and cloud skills.")
+          React.createElement("p", {}, "Selected work showcasing full-stack and cloud skills.")
         ),
         React.createElement("div", { className: "projects-grid" }, ...projectCards)
       );
@@ -592,12 +652,15 @@
           React.createElement("a", { href: href }, text));
       return React.createElement(
         "footer", { id: "contact", className: "contact" },
-        React.createElement("ul", { className: "footer-links" },
-          Li("Phone", `tel:${contactData.phone}`),
-          Li("Email", `mailto:${contactData.email}`),
-          Li("Location", contactData.location)
-        ),
-        React.createElement("p", { className: "copyright" }, "2026 Prajwal S. All rights reserved.")
+        React.createElement("div", { className: "footer-content" },
+          React.createElement("div", { className: "footer-logo" }, "Prajwal S"),
+          React.createElement("ul", { className: "footer-links" },
+            Li("Phone", `tel:${contactData.phone}`),
+            Li("Email", `mailto:${contactData.email}`),
+            Li("Location", contactData.location)
+          ),
+          React.createElement("p", { className: "copyright" }, "2026 Prajwal S. All rights reserved.")
+        )
       );
     }
 
@@ -606,6 +669,8 @@
         React.createElement(AboutSection),
         React.createElement(SkillsSection),
         React.createElement(ExperienceSection),
+        React.createElement(EducationSection),
+        React.createElement(TrainingSection),
         React.createElement(ObjectivesSection),
         React.createElement(ProjectsSection),
         React.createElement(ContactSection)
@@ -617,93 +682,105 @@
       if (rootEl) {
         ReactDOM.createRoot(rootEl).render(React.createElement(App));
       }
-    }
 
-    // ---------- Scroll Reveal ----------
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
+      // ---------- Scroll Reveal ----------
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+
+      // ---------- Mouse-following glow ----------
+      const glow = document.createElement('div');
+      glow.style.position = 'fixed';
+      glow.style.width = '200px';
+      glow.style.height = '200px';
+      glow.style.background = 'radial-gradient(circle, rgba(99,102,241,0.25) 0%, rgba(99,102,241,0) 70%)';
+      glow.style.borderRadius = '50%';
+      glow.style.pointerEvents = 'none';
+      glow.style.zIndex = '-1';
+      glow.style.transform = 'translate(-50%, -50%)';
+      glow.style.transition = 'left 0.1s ease-out, top 0.1s ease-out';
+      document.body.appendChild(glow);
+
+      document.addEventListener('mousemove', (e) => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
       });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('section').forEach(sec => observer.observe(sec));
-    // Mouse-following glow
-  const glow = document.createElement('div');
-  glow.style.position = 'fixed';
-  glow.style.width = '200px';
-  glow.style.height = '200px';
-  glow.style.background = 'radial-gradient(circle, rgba(99,102,241,0.25) 0%, rgba(99,102,241,0) 70%)';
-  glow.style.borderRadius = '50%';
-  glow.style.pointerEvents = 'none';
-  glow.style.zIndex = '-1';
-  glow.style.transform = 'translate(-50%, -50%)';
-  glow.style.transition = 'left 0.1s ease-out, top 0.1s ease-out';
-  document.body.appendChild(glow);
 
-  document.addEventListener('mousemove', (e) => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top = e.clientY + 'px';
-  });
+      // ---------- Floating orbs ----------
+      const orb1 = document.createElement('div');
+      orb1.className = 'orb orb-1';
+      document.body.appendChild(orb1);
 
-  // ---------- Skill bar fill animation ----------
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const bar = entry.target.querySelector('.skill-progress');
-        if (bar && !bar.classList.contains('animating')) {
-          const targetWidth = bar.style.width;
-          bar.style.setProperty('--target-width', targetWidth);
-          bar.style.width = '0%';
-          bar.classList.add('animating');
-        }
-        skillObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.skill-card').forEach(card => skillObserver.observe(card));
+      const orb2 = document.createElement('div');
+      orb2.className = 'orb orb-2';
+      document.body.appendChild(orb2);
 
-  // ---------- Stat counter animation ----------
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const num = entry.target.querySelector('.stat-number');
-        if (num && !num.classList.contains('animating')) {
-          const target = parseInt(num.textContent);
-          num.classList.add('animating');
-          let current = 0;
-          const increment = target / 25;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              num.textContent = target;
-              clearInterval(timer);
-            } else {
-              num.textContent = Math.floor(current);
+      // ---------- Skill bar fill animation ----------
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const bar = entry.target.querySelector('.skill-progress');
+            if (bar && !bar.classList.contains('animating')) {
+              const targetWidth = bar.style.width;
+              bar.style.setProperty('--target-width', targetWidth);
+              bar.style.width = '0%';
+              bar.classList.add('animating');
             }
-          }, 30);
-        }
-        statObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.stat').forEach(stat => statObserver.observe(stat));
+            skillObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.skill-card').forEach(card => skillObserver.observe(card));
 
-  // ---------- Stagger reveal for cards ----------
-  const staggerObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('show');
-        }, index * 120);
-        staggerObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  document.querySelectorAll('.skill-card, .project-card, .exp-card').forEach(card => {
-    card.classList.add('stagger-item');
-    staggerObserver.observe(card);
-  });
-</script>
+      // ---------- Stat counter animation ----------
+      const statObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const num = entry.target.querySelector('.stat-number');
+            if (num && !num.classList.contains('animating')) {
+              const target = parseInt(num.textContent);
+              num.classList.add('animating');
+              let current = 0;
+              const increment = target / 25;
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  num.textContent = target;
+                  clearInterval(timer);
+                } else {
+                  num.textContent = Math.floor(current);
+                }
+              }, 30);
+            }
+            statObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.stat').forEach(stat => statObserver.observe(stat));
+
+      // ---------- Stagger reveal for cards ----------
+      const staggerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('show');
+            }, index * 120);
+            staggerObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      document.querySelectorAll('.skill-card, .project-card, .exp-card, .training-card').forEach(card => {
+        card.classList.add('stagger-item');
+        staggerObserver.observe(card);
+      });
+    }
+  </script>
+
+</body>
 </html>

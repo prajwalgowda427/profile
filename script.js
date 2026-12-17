@@ -1,33 +1,39 @@
 // Data for the profile – plain objects, no JSX
 const aboutData = {
   name: "Prajwal S",
-  tagline: "Results‑driven IT professional | CloudOps & Software Engineering",
+  tagline: "Cloud DevOps & Software Developer",
   description:
-    "I build accessible, performant, and beautiful web interfaces. I love turning complex requirements into simple, elegant user experiences. Currently mastering advanced React patterns, TypeScript, and modern CSS techniques.",
+    "I am a results-driven IT professional with hands-on experience in cloud operations, software development, and infrastructure management. I enjoy building clean, scalable web applications and managing cloud infrastructure across AWS, Linux, and modern DevOps tools. Passionate about learning new technologies and delivering reliable, user-focused solutions.",
+  education: {
+    degree: "B.E – Electronics and Communication",
+    college: "PES Institute of Technology and Management",
+    cgpa: "7.65 / 10.00"
+  },
   stats: [
-    { number: "5", label: "Projects Delivered" },
-    { number: "2", label: "Years Experience" },
-    { number: "4.8", label: "Client Rating" },
+    { number: "3+", label: "Years Experience" },
+    { number: "5+", label: "Technologies Mastered" },
+    { number: "2", label: "Projects Delivered" },
   ],
 };
 
 const skillsData = [
-  { name: "HTML5", proficiency: 85 },
-  { name: "CSS3 / SASS", proficiency: 80 },
-  { name: "JavaScript (ES6+)", proficiency: 75 },
-  { name: "React.js (basics)", proficiency: 70 },
-  { name: "TypeScript", proficiency: 65 },
-  { name: "Java & Spring Boot", proficiency: 80 },
-  { name: "Python", proficiency: 70 },
-  { name: "MySQL", proficiency: 75 },
-  { name: "Linux System Administration", proficiency: 80 },
-  { name: "Git & GitHub", proficiency: 85 },
-  { name: "Docker (basics)", proficiency: 60 },
-  { name: "Kubernetes (basics)", proficiency: 55 },
-  { name: "AWS (EC2, S3, VPC, IAM)", proficiency: 80 },
+  { name: "AWS (EC2, S3, VPC, IAM)", proficiency: 85 },
   { name: "Cloudflare", proficiency: 60 },
-  { name: "Terraform (basics)", proficiency: 50 },
-  { name: "AI‑Assisted Development", proficiency: 65 },
+  { name: "Linux System Administration", proficiency: 85 },
+  { name: "Windows", proficiency: 75 },
+  { name: "MySQL", proficiency: 75 },
+  { name: "Java", proficiency: 85 },
+  { name: "Python", proficiency: 70 },
+  { name: "Shell Scripting", proficiency: 60 },
+  { name: "Git & GitHub", proficiency: 85 },
+  { name: "Docker", proficiency: 65 },
+  { name: "Kubernetes (Basics)", proficiency: 55 },
+  { name: "Terraform (Basics)", proficiency: 50 },
+  { name: "Networking & DNS", proficiency: 75 },
+  { name: "AI‑Assisted Development (Claude, VS Code)", proficiency: 65 },
+  { name: "Spring Boot / J2EE", proficiency: 80 },
+  { name: "HTML5, CSS3, JavaScript", proficiency: 80 },
+  { name: "React.js (Basics)", proficiency: 70 },
 ];
 
 const experienceData = [
@@ -36,11 +42,11 @@ const experienceData = [
     company: "QONG Systems",
     period: "Sept 2026 – Present",
     points: [
-      "Handle day‑to‑day cloud operations and infrastructure management across AWS services (EC2, S3, Elastic IPs, VPC, IAM) and Cloudflare configurations.",
-      "Assist in managing cloud infrastructure, configurations, and operational requirements to support the company's product and services.",
-      "Contribute to the development of QONG Studio using AI‑assisted development tools such as Claude and VS Code.",
-      "Worked with GitHub Actions to configure and manage development workflows, using Claude for AI‑assisted workflow creation.",
-      "Participate in client meetings, communicate technical information, and deliver product presentations.",
+      "Handle day-to-day cloud operations and infrastructure management across AWS services including EC2, S3, Elastic IPs, VPC, IAM, and Cloudflare configurations.",
+      "Assist in managing cloud infrastructure, configurations, and operational requirements to support company products and services.",
+      "Contribute to the development of QONG Studio using AI-assisted development tools such as Claude and VS Code.",
+      "Worked with GitHub Actions to configure and manage development workflows using AI-assisted workflow creation.",
+      "Participate in client meetings, communicate technical information, address queries, and deliver product presentations.",
     ],
   },
   {
@@ -48,30 +54,69 @@ const experienceData = [
     company: "Barrier Break",
     period: "Jun 2025 – Feb 2026",
     points: [
-      "Performed web, PDF, and Word document accessibility testing as per WCAG guidelines, using NVDA and JAWS screen readers.",
-      "Identified and reported defects using Excel and Jira, while developing communication and collaboration skills.",
+      "Performed web, PDF, and Word document accessibility testing as per WCAG guidelines using NVDA and JAWS screen readers.",
+      "Identified and reported defects using Excel and Jira, developing communication and collaboration skills through team meetings.",
+    ],
+  },
+];
+
+const educationData = {
+  degree: "B.E – Electronics and Communication",
+  college: "PES Institute of Technology and Management",
+  cgpa: "7.65 / 10.00",
+};
+
+const trainingData = [
+  {
+    title: "DevOps Training – Tech with Nana (Self-Learning)",
+    period: "Jul 2026 – Present",
+    points: [
+      "Worked with Docker to build, manage, and run containerized applications.",
+      "Practiced Linux commands for file management and directory navigation to host a server.",
+      "Gained knowledge of CI/CD and workflow management.",
+      "Learning Kubernetes fundamentals and Terraform basics for container orchestration and infrastructure provisioning.",
+    ],
+  },
+  {
+    title: "Linux System Administration Training (Self-Learning)",
+    period: "Jul 2026 – Present",
+    points: [
+      "Learned Linux file system management, user administration, permissions, and package management.",
+      "Practiced basic Bash scripting, process management, and service configuration.",
+      "Gained hands-on experience with command-line operations and basic system troubleshooting.",
+      "Gained knowledge on Disk Management and System Administration events.",
+    ],
+  },
+  {
+    title: "Java Full Stack Development Training – Pentagon Space Training Institute",
+    period: "Jul 2024 – Jan 2025",
+    points: [
+      "Completed training in Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and React.js (basics).",
+      "Developed projects involving database connectivity, REST APIs, backend services, and responsive web applications.",
     ],
   },
 ];
 
 const objectivesData = [
-  "Results‑driven IT professional with experience in AWS cloud operations, software development, and infrastructure management.",
-  "Skilled in Java, MySQL, Linux, Git, and cloud technologies, with strong problem‑solving and communication skills.",
-  "Eager to apply technical knowledge and gain further expertise in CloudOps and software engineering.",
+  "Results-driven IT professional with experience in cloud operations, software development, and infrastructure management.",
+  "Skilled in Java, MySQL, Linux, Git, and cloud technologies with strong problem-solving and communication skills.",
+  "Eager to apply technical knowledge and gain further expertise in Cloud DevOps and software engineering.",
 ];
 
 const projectsData = [
   {
     title: "Student Information Management Application",
+    date: "May 2025",
     description:
-      "Developed a student management application using Java, Spring Boot, React.js, and REST APIs, supporting CRUD operations. Deployed on AWS EC2 Linux instance.",
-    tags: ["Java", "Spring Boot", "React.js", "MySQL", "AWS EC2", "Linux"],
+      "Developed a student management application using Java, Spring Boot, React.js, and REST APIs, supporting CRUD operations. Deployed the application on an AWS EC2 Linux instance, gaining hands-on experience with cloud hosting and application deployment.",
+    tags: ["Java", "Spring Boot", "React.js", "MySQL", "AWS EC2", "Linux", "REST APIs"],
     link: "https://github.com/prajwal/student-info-mgmt",
   },
   {
     title: "Event Management System",
+    date: "Nov 2024",
     description:
-      "Developed a dynamic web‑based application for booking and managing events using Java Servlets, JSP, and JDBC with MySQL database.",
+      "Developed a dynamic web-based application for booking and managing events, including event listing, booking, and user registration. Utilized Java Servlets and JSP for server-side logic and connected to a MySQL database using JDBC.",
     tags: ["Java", "Servlet", "JSP", "JDBC", "MySQL", "HTML", "CSS"],
     link: "https://github.com/prajwal/event-management-system",
   },
@@ -97,7 +142,7 @@ function AboutSection() {
     "section", { id: "about", className: "about" },
     React.createElement("div", { className: "section-header" },
       React.createElement("h2", {}, "About Me"),
-      React.createElement("p", {}, "Frontend & CloudOps enthusiast building accessible, performant web experiences.")
+      React.createElement("p", {}, "Cloud DevOps & Software Developer building reliable, user-focused solutions.")
     ),
     React.createElement("div", { className: "about-grid" },
       React.createElement("div", { className: "about-photo" },
@@ -107,6 +152,12 @@ function AboutSection() {
         React.createElement("h3", {}, aboutData.name),
         React.createElement("p", { style: { fontSize: "1.25rem", color: "var(--primary)", fontWeight: "600" } }, aboutData.tagline),
         React.createElement("p", {}, aboutData.description),
+        React.createElement("div", { className: "education-card" },
+          React.createElement("h4", {}, "Education"),
+          React.createElement("p", {}, `${aboutData.education.degree}`),
+          React.createElement("p", {}, aboutData.education.college),
+          React.createElement("p", {}, `CGPA: ${aboutData.education.cgpa}`)
+        ),
         React.createElement("div", { className: "stats" }, ...stats)
       )
     )
@@ -123,8 +174,8 @@ function SkillsSection() {
   return React.createElement(
     "section", { id: "skills", className: "skills" },
     React.createElement("div", { className: "section-header" },
-      React.createElement("h2", {}, "Skills"),
-      React.createElement("p", {}, "Technologies I work with daily and am actively learning.")
+      React.createElement("h2", {}, "Technical Skills"),
+      React.createElement("p", {}, "Cloud, DevOps, Programming, and Web technologies I work with.")
     ),
     React.createElement("div", { className: "skills-grid" }, ...skillCards)
   );
@@ -150,6 +201,40 @@ function ExperienceSection() {
   );
 }
 
+function EducationSection() {
+  return React.createElement(
+    "section", { id: "education", className: "education" },
+    React.createElement("div", { className: "section-header" },
+      React.createElement("h2", {}, "Education"),
+      React.createElement("p", {}, "Academic background and qualifications.")
+    ),
+    React.createElement("div", { className: "education-card" },
+      React.createElement("h3", {}, educationData.degree),
+      React.createElement("p", {}, educationData.college),
+      React.createElement("p", {}, `CGPA: ${educationData.cgpa}`)
+    )
+  );
+}
+
+function TrainingSection() {
+  const trainingCard = (train) =>
+    React.createElement("div", { className: "training-card" },
+      React.createElement("h3", {}, train.title),
+      React.createElement("p", { className: "period" }, train.period),
+      React.createElement("ul", null,
+        ...train.points.map((p) => React.createElement("li", { key: p }, p)))
+    );
+  const trainingCards = trainingData.map(trainingCard);
+  return React.createElement(
+    "section", { id: "training", className: "training" },
+    React.createElement("div", { className: "section-header" },
+      React.createElement("h2", {}, "Trainings & Certifications"),
+      React.createElement("p", {}, "Self-learning and professional development programs.")
+    ),
+    React.createElement("div", { className: "training-list" }, ...trainingCards)
+  );
+}
+
 function ObjectivesSection() {
   const objectiveItem = (text) =>
     React.createElement("div", { className: "objective-item" },
@@ -160,7 +245,7 @@ function ObjectivesSection() {
     "section", { id: "objectives", className: "objectives" },
     React.createElement("div", { className: "section-header" },
       React.createElement("h2", {}, "Objectives"),
-      React.createElement("p", {}, "Goals I’m working toward in my career.")
+      React.createElement("p", {}, "Career goals I am working toward.")
     ),
     React.createElement("div", { className: "objectives-list" }, ...objectives)
   );
@@ -172,6 +257,7 @@ function ProjectsSection() {
     React.createElement("article", { className: "project-card" },
       React.createElement("div", { className: "project-body" },
         React.createElement("h3", {}, proj.title),
+        React.createElement("span", { className: "period" }, proj.date),
         React.createElement("p", {}, proj.description),
         React.createElement("div", { className: "project-tags" }, ...proj.tags.map(projectTag)),
         React.createElement("div", { className: "project-link" },
@@ -184,7 +270,7 @@ function ProjectsSection() {
     "section", { id: "projects", className: "projects" },
     React.createElement("div", { className: "section-header" },
       React.createElement("h2", {}, "Projects"),
-      React.createElement("p", {}, "Selected work showcasing full‑stack and cloud skills.")
+      React.createElement("p", {}, "Selected work showcasing full-stack and cloud skills.")
     ),
     React.createElement("div", { className: "projects-grid" }, ...projectCards)
   );
@@ -196,12 +282,15 @@ function ContactSection() {
       React.createElement("a", { href: href }, text));
   return React.createElement(
     "footer", { id: "contact", className: "contact" },
-    React.createElement("ul", { className: "footer-links" },
-      Li("Phone", `tel:${contactData.phone}`),
-      Li("Email", `mailto:${contactData.email}`),
-      Li("Location", contactData.location)
-    ),
-    React.createElement("p", { className: "copyright" }, "2026 Prajwal S. All rights reserved.")
+    React.createElement("div", { className: "footer-content" },
+      React.createElement("div", { className: "footer-logo" }, "Prajwal S"),
+      React.createElement("ul", { className: "footer-links" },
+        Li("Phone", `tel:${contactData.phone}`),
+        Li("Email", `mailto:${contactData.email}`),
+        Li("Location", contactData.location)
+      ),
+      React.createElement("p", { className: "copyright" }, "2026 Prajwal S. All rights reserved.")
+    )
   );
 }
 
@@ -214,6 +303,8 @@ function App() {
     React.createElement(AboutSection),
     React.createElement(SkillsSection),
     React.createElement(ExperienceSection),
+    React.createElement(EducationSection),
+    React.createElement(TrainingSection),
     React.createElement(ObjectivesSection),
     React.createElement(ProjectsSection),
     React.createElement(ContactSection)
@@ -258,6 +349,15 @@ if (typeof window !== "undefined") {
     glow.style.left = e.clientX + 'px';
     glow.style.top = e.clientY + 'px';
   });
+
+  // ---------- Floating orbs ----------
+  const orb1 = document.createElement('div');
+  orb1.className = 'orb orb-1';
+  document.body.appendChild(orb1);
+
+  const orb2 = document.createElement('div');
+  orb2.className = 'orb orb-2';
+  document.body.appendChild(orb2);
 
   // ---------- Skill bar fill animation ----------
   const skillObserver = new IntersectionObserver((entries) => {
@@ -313,7 +413,7 @@ if (typeof window !== "undefined") {
       }
     });
   }, { threshold: 0.2 });
-  document.querySelectorAll('.skill-card, .project-card, .exp-card').forEach(card => {
+  document.querySelectorAll('.skill-card, .project-card, .exp-card, .training-card').forEach(card => {
     card.classList.add('stagger-item');
     staggerObserver.observe(card);
   });
