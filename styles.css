@@ -408,6 +408,8 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* Keep the scaled/blurred portrait glow from widening the page at ~980-1120px */
+  overflow-x: clip;
 }
 .hero-inner {
   display: grid;

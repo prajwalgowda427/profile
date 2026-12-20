@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>pipeline tests</title>
+<style>
+  html, body { margin: 0; font: 12px/1.45 monospace; background: #111; color: #ddd; }
+  #results { white-space: pre-wrap; padding: 8px; }
+  iframe { display: block; border: 0; }
+</style>
+</head>
+<body>
+<pre id="results">RUNNING</pre>
+<iframe id="f"></iframe>
+<script>
+(function () {
+  var SECS = ["home", "about", "skills", "experience", "projects", "training", "contact"];
+  var LABELS = { home: null, about: "About", skills: "Skills", experience: "Experience", projects: "Projects", training: "Training", contact: "Contact" };
+  var out = [];
+  var passes = 0;
+  var fails = 0;
+
+  function log(ok, name, detail) {
+    out.push((ok ? "PASS" : "FAIL") + " :: " + name + " :: " + detail);
+    if (ok) passes++; else fails++;
+    document.getElementById("results").textContent = out.join("\n");
+  }
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function waitFor(fn, timeout, step) {
+    timeout = timeout || 15000;
+    step = step || 100;
+    var t0 = Date.now();
+    return new Promise(function (resolve) {
+      (function poll() {
+        if (fn()) return resolve(true);
+        if (Date.now() - t0 > timeout) return resolve(false);
+        setTimeout(poll, step);
+      })();
+    });
+  }
+
+  var frame = document.getElementById("f");
+
+  function loadFrame(w, h) {
+    return new Promise(function (resolve) {
+      frame.style.width = w + "px";
+      frame.style.height = h + "px";
+      frame.onload = function () { resolve(frame.contentWindow); };
+      frame.src = "index.html?w=" + w + "&r=" + Math.random();
+    });
+  }
+
+  function state(d, w) {
+    var dots = Array.prototype.slice.call(d.querySelectorAll(".pipe-dot"));
+    var track = d.querySelector(".nav-pipeline-track");
+    var bar = d.getElementById("scroll-progress");
+    var head = d.getElementById("pipeline-head");
+    var navActive = d.querySelector(".nav-links a.active");
+    var trackW = track ? parseFloat(track.style.width) || 0 : 0;
+    var trackLeft = track ? parseFloat(track.style.left) || 0 : 0;
+    var activeIdx = -1;
+    var done = 0;
+    dots.forEach(function (el, i) {
+      if (el.classList.contains("is-active")) activeIdx = i;
+      if (el.classList.contains("is-done")) done++;
+    });
+    return {
+      count: dots.length,
+      dots: dots,
+      pos: dots.map(function (el) { return parseFloat(el.style.left) || 0; }),
+      trackW: trackW,
+      trackLeft: trackLeft,
+      fillPct: bar ? parseFloat(bar.style.width) || 0 : -1,
+      headPct: head ? parseFloat(head.style.left) || 0 : -1,
+      headVisible: head ? head.classList.contains("is-visible") : false,
+      activeIdx: activeIdx,
+      done: done,
+      navActive: navActive ? navActive.textContent.trim() : null,
+      scrollY: Math.round(w.scrollY),
+      maxScroll: Math.round(d.documentElement.scrollHeight - w.innerHeight),
+      rawOverflow: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+    };
+  }
+
+  /* Real user-facing horizontal scroll check: try to scroll sideways and see if the page moves. */
+  function hScroll(win, d) {
+    var y = win.scrollY;
+    d.documentElement.style.scrollBehavior = "auto";
+    win.scrollTo(80, y);
+    var x = Math.round(win.scrollX || d.documentElement.scrollLeft || 0);
+    win.scrollTo(0, y);
+    return x;
+  }
+
+  function scrollToSection(win, d, id) {
+    var el = d.getElementById(id);
+    if (!el) return -1;
+    d.documentElement.style.scrollBehavior = "auto";
+    var y = el.getBoundingClientRect().top + d.documentElement.scrollTop - 100;
+    d.documentElement.scrollTop = y;
+    win.dispatchEvent(new Event("scroll"));
+    return y;
+  }
+
+  function expectedPct(s, idx) {
+    return s.trackW > 0 ? (s.pos[idx] / s.trackW) * 100 : 0;
+  }
+
+  async function runWidth(W, H) {
+    var win = await loadFrame(W, H);
+    var d = win.document;
+    win.__errs = [];
+    win.addEventListener("error", function (e) { win.__errs.push(String(e.message)); });
+    await wait(700);
+
+    var tag = "w" + W;
+
+    /* --- initial state at the top of the page --- */
+    var s0 = state(d, win);
+    log(s0.count === 7, tag + " renders 7 stage bubbles", "count=" + s0.count);
+    log(s0.trackW > 0, tag + " track has width", "trackW=" + s0.trackW.toFixed(1) + "px");
+    log(s0.activeIdx === 0, tag + " Home active at top", "activeIdx=" + s0.activeIdx);
+    log(s0.done === 0, tag + " nothing done at top", "done=" + s0.done);
+    log(s0.fillPct <= 0.01, tag + " fill empty at top", "fill=" + s0.fillPct + "%");
+    log(!s0.headVisible, tag + " head hidden at top", "visible=" + s0.headVisible);
+    log(hScroll(win, d) === 0, tag + " page cannot scroll sideways at top", "rawOverflow=" + s0.rawOverflow + "px");
+
+    var increasing = true;
+    for (var k = 1; k < s0.pos.length; k++) if (s0.pos[k] <= s0.pos[k - 1]) increasing = false;
+    log(increasing, tag + " bubble positions strictly increasing", s0.pos.map(function (p) { return Math.round(p); }).join(","));
+    log(Math.abs(s0.pos[s0.pos.length - 1] - s0.trackW) <= 1.5, tag + " last bubble sits at track end", "last=" + s0.pos[s0.pos.length - 1].toFixed(1) + " trackW=" + s0.trackW.toFixed(1));
+    log(Math.abs(s0.pos[0]) <= 1, tag + " first bubble sits at track start", "first=" + s0.pos[0].toFixed(1));
+
+    /* --- geometry: bubbles below the labels, inside the navbar, not covering links --- */
+    var navEl = d.querySelector(".nav-inner");
+    var navR = navEl.getBoundingClientRect();
+    var links = d.querySelector(".nav-links");
+    var inline = win.getComputedStyle(links).flexDirection === "row";
+    var dotRects = s0.dots.map(function (el) { return el.getBoundingClientRect(); });
+    var dotsTop = Math.min.apply(null, dotRects.map(function (r) { return r.top; }));
+    var dotsBottom = Math.max.apply(null, dotRects.map(function (r) { return r.bottom; }));
+    log(dotsTop >= navR.top && dotsBottom <= navR.bottom + 1, tag + " bubbles sit inside the navbar", "dots=" + Math.round(dotsTop) + ".." + Math.round(dotsBottom) + " nav=" + Math.round(navR.top) + ".." + Math.round(navR.bottom));
+    log(dotsBottom - dotsTop >= 11, tag + " bubbles are at least 12px tall", "h=" + (dotsBottom - dotsTop).toFixed(1));
+
+    var anchors = [d.querySelector(".brand")];
+    if (inline) {
+      var linkEls = SECS.slice(1).map(function (id) { return links.querySelector('a[href="#' + id + '"]'); });
+      anchors = anchors.concat(linkEls);
+      var maxDrift = 0;
+      anchors.forEach(function (el, i) {
+        var r = el.getBoundingClientRect();
+        var center = r.left + r.width / 2 - navR.left;
+        var bubble = s0.trackLeft + s0.pos[i];
+        maxDrift = Math.max(maxDrift, Math.abs(center - bubble));
+      });
+      log(maxDrift <= 2, tag + " bubbles centred under labels", "maxDrift=" + maxDrift.toFixed(2) + "px");
+
+      var anchorsBottom = Math.max.apply(null, anchors.map(function (el) { return el.getBoundingClientRect().bottom; }));
+      log(dotsTop >= anchorsBottom - 1, tag + " bubbles sit below the label text", "dotsTop=" + Math.round(dotsTop) + " labelsBottom=" + Math.round(anchorsBottom));
+
+      var blocked = 0;
+      anchors.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var hit = d.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (!(hit === el || el.contains(hit) || (hit && el.contains(hit)))) blocked++;
+      });
+      log(blocked === 0, tag + " pipeline does not block label clicks", "blocked=" + blocked);
+    } else {
+      var brandR = anchors[0].getBoundingClientRect();
+      var brandCenter = brandR.left + brandR.width / 2 - navR.left;
+      log(Math.abs(s0.trackLeft - brandCenter) <= 2, tag + " mobile track starts under brand", "trackLeft=" + s0.trackLeft.toFixed(1) + " brandCenter=" + brandCenter.toFixed(1));
+      log(dotsTop >= brandR.bottom - 1, tag + " mobile bubbles sit below the brand", "dotsTop=" + Math.round(dotsTop) + " brandBottom=" + Math.round(brandR.bottom));
+      var hitBrand = d.elementFromPoint(brandR.left + brandR.width / 2, brandR.top + brandR.height / 2);
+      log(hitBrand === anchors[0] || anchors[0].contains(hitBrand), tag + " brand clickable through pipeline", "hit=" + (hitBrand ? hitBrand.tagName + "." + hitBrand.className : "null"));
+    }
+
+    /* --- clicking a bubble navigates to that section --- */
+    d.documentElement.style.scrollBehavior = "auto";
+    s0.dots[2].click();
+    await wait(900);
+    var sc = state(d, win);
+    log(sc.activeIdx === 2, tag + " clicking Skills bubble activates Skills", "activeIdx=" + sc.activeIdx + " hash=" + win.location.hash);
+    log(sc.navActive === "Skills", tag + " clicking Skills bubble updates nav highlight", "nav=" + sc.navActive);
+    log(Math.abs(sc.fillPct - expectedPct(sc, 2)) <= 3, tag + " clicking Skills bubble brings fill to Skills", "fill=" + sc.fillPct.toFixed(2) + "% bubble=" + expectedPct(sc, 2).toFixed(2) + "%");
+
+    /* --- every section: fill reaches its bubble, correct active/done state --- */
+    for (var i = 0; i < SECS.length; i++) {
+      var id = SECS[i];
+      scrollToSection(win, d, id);
+      var want = expectedPct(s0, i);
+      await waitFor(function () {
+        var s = state(d, win);
+        return s.activeIdx === i && Math.abs(s.fillPct - want) <= 2;
+      }, 20000, 120);
+      var s = state(d, win);
+      log(Math.abs(s.fillPct - want) <= 2, tag + " " + id + ": fill reaches bubble", "fill=" + s.fillPct.toFixed(2) + "% bubble=" + want.toFixed(2) + "%");
+      log(Math.abs(s.headPct - s.fillPct) <= 0.5, tag + " " + id + ": head at fill tip", "head=" + s.headPct.toFixed(2) + " fill=" + s.fillPct.toFixed(2));
+      log(s.activeIdx === i, tag + " " + id + ": active bubble", "activeIdx=" + s.activeIdx);
+      log(s.done === i, tag + " " + id + ": completed bubbles", "done=" + s.done + " expected=" + i);
+      log(s.navActive === LABELS[id], tag + " " + id + ": nav highlight", "nav=" + s.navActive);
+      log(s.fillPct >= 0 && s.fillPct <= 100.001, tag + " " + id + ": fill within 0-100%", "fill=" + s.fillPct.toFixed(2));
+    }
+
+    /* --- scrolling down never moves the fill backwards --- */
+    scrollToSection(win, d, "home");
+    await wait(400);
+    var prev = state(d, win).fillPct;
+    var monotonic = true;
+    var steps = 14;
+    var maxS = state(d, win).maxScroll;
+    for (var step = 1; step <= steps; step++) {
+      d.documentElement.scrollTop = Math.round((maxS * step) / steps);
+      win.dispatchEvent(new Event("scroll"));
+      await wait(250);
+      var cur = state(d, win).fillPct;
+      if (cur < prev - 0.6) monotonic = false;
+      prev = Math.max(prev, cur);
+    }
+    log(monotonic, tag + " fill is monotonic while scrolling down", "lastFill=" + prev.toFixed(2) + "%");
+
+    /* --- at the very bottom Contact is active and the fill is complete --- */
+    d.documentElement.scrollTop = d.documentElement.scrollHeight;
+    win.dispatchEvent(new Event("scroll"));
+    await waitFor(function () {
+      var s = state(d, win);
+      return s.activeIdx === SECS.length - 1 && s.fillPct >= 99;
+    }, 20000, 120);
+    var sb = state(d, win);
+    log(sb.activeIdx === SECS.length - 1, tag + " bottom: Contact active", "activeIdx=" + sb.activeIdx);
+    log(sb.fillPct >= 99, tag + " bottom: fill complete", "fill=" + sb.fillPct.toFixed(2) + "%");
+    log(sb.done === SECS.length - 1, tag + " bottom: all earlier bubbles done", "done=" + sb.done);
+    log(sb.fillPct <= 100.001, tag + " bottom: fill does not exceed 100%", "fill=" + sb.fillPct.toFixed(2) + "%");
+    log(hScroll(win, d) === 0, tag + " page cannot scroll sideways at bottom", "rawOverflow=" + sb.rawOverflow + "px");
+
+    /* --- scrolling back up never moves the fill forwards --- */
+    var topFill = sb.fillPct;
+    var revMono = true;
+    for (var rstep = steps - 1; rstep >= 0; rstep--) {
+      d.documentElement.scrollTop = Math.round((maxS * rstep) / steps);
+      win.dispatchEvent(new Event("scroll"));
+      await wait(250);
+      var rcur = state(d, win).fillPct;
+      if (rcur > topFill + 0.6) revMono = false;
+      topFill = Math.min(topFill, rcur);
+    }
+    log(revMono, tag + " fill is monotonic while scrolling up", "lastFill=" + topFill.toFixed(2) + "%");
+
+    d.documentElement.scrollTop = 0;
+    win.dispatchEvent(new Event("scroll"));
+    await wait(450);
+    var st = state(d, win);
+    log(st.activeIdx === 0, tag + " back at top: Home active", "activeIdx=" + st.activeIdx);
+    log(st.fillPct <= 0.01, tag + " back at top: fill reset", "fill=" + st.fillPct + "%");
+    log(!st.headVisible, tag + " back at top: head hidden again", "visible=" + st.headVisible);
+
+    /* --- resize re-measures the geometry and the fill follows the new layout --- */
+    var before = state(d, win);
+    frame.style.width = Math.max(420, Math.round(W * 0.7)) + "px";
+    win.dispatchEvent(new Event("resize"));
+    await waitFor(function () {
+      var s = state(d, win);
+      return Math.abs(s.trackW - before.trackW) > 1;
+    }, 15000, 120);
+    var after = state(d, win);
+    log(Math.abs(after.trackW - before.trackW) > 1, tag + " resize re-measures the track", "before=" + before.trackW.toFixed(1) + " after=" + after.trackW.toFixed(1));
+    var stillIncreasing = true;
+    for (var m = 1; m < after.pos.length; m++) if (after.pos[m] <= after.pos[m - 1]) stillIncreasing = false;
+    log(stillIncreasing, tag + " resize keeps bubbles ordered", after.pos.map(function (p) { return Math.round(p); }).join(","));
+
+    /* fill after resize still reaches the Skills bubble */
+    scrollToSection(win, d, "skills");
+    var wantAfter = expectedPct(after, 2);
+    await waitFor(function () {
+      var s = state(d, win);
+      return s.activeIdx === 2 && Math.abs(s.fillPct - wantAfter) <= 2;
+    }, 15000, 120);
+    var sr = state(d, win);
+    log(Math.abs(sr.fillPct - wantAfter) <= 2, tag + " after resize: fill reaches Skills bubble", "fill=" + sr.fillPct.toFixed(2) + "% bubble=" + wantAfter.toFixed(2) + "%");
+
+    log(win.__errs.length === 0, tag + " no runtime errors", win.__errs.length ? win.__errs.join(" / ") : "none");
+  }
+
+  async function runTheme(W, H) {
+    var win = await loadFrame(W, H);
+    var d = win.document;
+    win.localStorage.setItem("profile-theme", "light");
+    win = await new Promise(function (resolve) {
+      frame.onload = function () { resolve(frame.contentWindow); };
+      frame.src = "index.html?theme=light&r=" + Math.random();
+    });
+    d = win.document;
+    await wait(800);
+    var tag = "light";
+    log(d.documentElement.getAttribute("data-theme") === "light", tag + " theme is light", "data-theme=" + d.documentElement.getAttribute("data-theme"));
+    var s0 = state(d, win);
+    log(s0.count === 7 && s0.trackW > 0, tag + " pipeline renders in light theme", "count=" + s0.count + " trackW=" + s0.trackW.toFixed(1));
+    var increasing = true;
+    for (var k = 1; k < s0.pos.length; k++) if (s0.pos[k] <= s0.pos[k - 1]) increasing = false;
+    log(increasing, tag + " bubbles ordered in light theme", s0.pos.map(function (p) { return Math.round(p); }).join(","));
+    scrollToSection(win, d, "about");
+    var want = expectedPct(s0, 1);
+    await waitFor(function () {
+      var s = state(d, win);
+      return s.activeIdx === 1 && Math.abs(s.fillPct - want) <= 2;
+    }, 15000, 120);
+    var s1 = state(d, win);
+    log(Math.abs(s1.fillPct - want) <= 2, tag + " About: fill reaches bubble in light theme", "fill=" + s1.fillPct.toFixed(2) + "% bubble=" + want.toFixed(2) + "%");
+    log(s1.activeIdx === 1 && s1.done === 1, tag + " About: bubble states in light theme", "activeIdx=" + s1.activeIdx + " done=" + s1.done);
+    var dotColor = win.getComputedStyle(s1.dots[1]).backgroundImage;
+    log(dotColor && dotColor !== "none", tag + " active bubble uses gradient in light theme", String(dotColor).slice(0, 60));
+    win.localStorage.removeItem("profile-theme");
+  }
+
+  (async function () {
+    try {
+      await runWidth(1440, 900);
+      await runWidth(1280, 800);
+      await runWidth(1024, 768);
+      await runWidth(768, 900);
+      await runWidth(500, 900);
+      await runWidth(390, 844);
+      await runTheme(1440, 900);
+    } catch (e) {
+      log(false, "test run crashed", String(e && e.message ? e.message : e));
+    }
+    out.push("");
+    out.push("SUMMARY :: pass=" + passes + " fail=" + fails);
+    document.getElementById("results").textContent = out.join("\n");
+    document.title = "DONE pass=" + passes + " fail=" + fails;
+  })();
+})();
+</script>
+</body>
+</html>
