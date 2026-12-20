@@ -35,6 +35,8 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 const SECTION_IDS = ["home", ...NAV_LINKS.map((l) => l.id)];
+/* Stages of the page pipeline (fixed top strip): one per section */
+const PIPE_STAGES = [{ id: "home", label: "Home" }, ...NAV_LINKS];
 
 const ABOUT = {
   headline: "Software developer with a DevOps mindset.",
@@ -539,7 +541,143 @@ function Navbar({ theme, onToggleTheme, menuOpen, setMenuOpen, active, scrolled 
           },
           h(Icon, { name: menuOpen ? "x" : "menu", size: 20 })
         )
-      )
+      ),
+      h(PagePipeline, { active })
+    )
+  );
+}
+
+/* Pipeline drawn inside the navbar, right under the brand and nav links:
+   one stage bubble per section, centred under its label ("Prajwal S" → Home,
+   "About", "Skills", … "Contact"). The fill and its glowing head track scroll
+   progress, passed stages turn solid and the current one pulses.
+   On mobile the links live in the menu, so the stages spread evenly between the
+   brand and the right edge instead. With reduced motion the pulse is off (CSS). */
+function PagePipeline({ active }) {
+  const [geom, setGeom] = useState({
+    x: 0,
+    w: 0,
+    pos: PIPE_STAGES.map(() => 0),
+    t: PIPE_STAGES.map(() => 0),
+  });
+
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      const nav = document.querySelector(".nav-inner");
+      const brand = nav && nav.querySelector(".brand");
+      const links = nav && nav.querySelector(".nav-links");
+      if (!nav || !brand || !links) return;
+      const navRect = nav.getBoundingClientRect();
+      const linkEls = PIPE_STAGES.slice(1).map((stage) => links.querySelector(`a[href="#${stage.id}"]`));
+      const inline = getComputedStyle(links).flexDirection === "row" && linkEls.every((el) => el && el.getBoundingClientRect().width > 0);
+
+      let centers;
+      if (inline) {
+        centers = [brand, ...linkEls].map((el) => {
+          const r = el.getBoundingClientRect();
+          return r.left + r.width / 2 - navRect.left;
+        });
+      } else {
+        const pad = parseFloat(getComputedStyle(nav).paddingRight) || 0;
+        const br = brand.getBoundingClientRect();
+        const start = br.left + br.width / 2 - navRect.left;
+        const end = navRect.width - pad - 10;
+        centers = PIPE_STAGES.map((_, i) => start + ((end - start) * i) / (PIPE_STAGES.length - 1));
+      }
+
+      const x = centers[0];
+      const w = Math.max(0, centers[centers.length - 1] - x);
+
+      /* Scroll position at which each section becomes the active one (same 150px rule as the scroll-spy) */
+      const doc = document.documentElement;
+      const max = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const sy = window.scrollY || window.pageYOffset || 0;
+      let prev = 0;
+      const t = PIPE_STAGES.map((stage) => {
+        const el = document.getElementById(stage.id);
+        if (!el) return prev;
+        const top = el.getBoundingClientRect().top + sy - 150;
+        prev = Math.max(prev, Math.min(max, Math.max(0, top)));
+        return prev;
+      });
+
+      setGeom({ x, w, pos: centers.map((c) => c - x), t });
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure).catch(() => {});
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+    };
+  }, []);
+
+  /* Fill + glowing head: map scroll position onto the bubbles piecewise, so the line
+     reaches each bubble exactly when its section becomes the active one. */
+  useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const { pos, t, w } = geom;
+      let p = 0;
+      if (w > 0) {
+        if (y >= t[t.length - 1]) {
+          p = 1;
+        } else {
+          let i = 0;
+          while (i < t.length - 2 && y >= t[i + 1]) i++;
+          const span = t[i + 1] - t[i];
+          const f = span > 0 ? Math.max(0, Math.min(1, (y - t[i]) / span)) : 1;
+          p = (pos[i] + (pos[i + 1] - pos[i]) * f) / w;
+        }
+      }
+      const pct = `${(Math.max(0, Math.min(1, p)) * 100).toFixed(3)}%`;
+      const bar = document.getElementById("scroll-progress");
+      if (bar) bar.style.width = pct;
+      const head = document.getElementById("pipeline-head");
+      if (head) {
+        head.style.left = pct;
+        head.classList.toggle("is-visible", y > 8);
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [geom]);
+
+  const activeIndex = Math.max(0, PIPE_STAGES.findIndex((stage) => stage.id === active));
+
+  return h(
+    "div",
+    { className: "nav-pipeline", "aria-hidden": "true" },
+    h(
+      "div",
+      { className: "nav-pipeline-track", style: { left: `${geom.x}px`, width: `${geom.w}px` } },
+      h("div", { className: "nav-pipeline-fill", id: "scroll-progress" }),
+      PIPE_STAGES.map((stage, i) =>
+        h("a", {
+          key: stage.id,
+          href: `#${stage.id}`,
+          className: `pipe-dot${i < activeIndex ? " is-done" : i === activeIndex ? " is-active" : ""}`,
+          style: { left: `${geom.pos[i]}px` },
+          tabIndex: -1,
+          title: stage.label,
+        })
+      ),
+      h("span", { className: "nav-pipeline-head", id: "pipeline-head" })
     )
   );
 }
@@ -1109,7 +1247,7 @@ function App() {
     };
   }, []);
 
-  /* Scroll: progress bar, navbar state, scroll-spy, back-to-top */
+  /* Scroll: navbar state, scroll-spy, back-to-top (the pipeline fill lives in PagePipeline) */
   useEffect(() => {
     let ticking = false;
     const update = () => {
@@ -1117,10 +1255,6 @@ function App() {
       const y = window.scrollY || window.pageYOffset || 0;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
-
-      const bar = document.getElementById("scroll-progress");
-      if (bar) bar.style.width = `${pct}%`;
 
       setScrolled(y > 24);
       setShowTop(y > 700);

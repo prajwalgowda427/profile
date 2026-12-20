@@ -186,16 +186,79 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   will-change: transform;
 }
 
-.scroll-progress {
-  position: fixed;
-  top: 0;
+/* Pipeline inside the navbar, drawn under the brand and nav links:
+   scroll progress + one bubble per section stage */
+.nav-pipeline {
+  position: absolute;
   left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+.nav-pipeline-track {
+  position: absolute;
+  top: 50%;
   height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: var(--bar-bg);
+}
+.nav-pipeline-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
   width: 0%;
+  border-radius: 3px;
   background: var(--grad);
-  z-index: 200;
-  border-radius: 0 3px 3px 0;
-  box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+  z-index: 0;
+}
+.nav-pipeline-head {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, var(--cyan) 55%, #0891b2);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 0 16px 4px rgba(34, 211, 238, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+.nav-pipeline-head.is-visible { opacity: 1; }
+.pipe-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 2px solid var(--muted);
+  opacity: 0.6;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.3s ease, background 0.3s ease, border-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+.pipe-dot.is-done,
+.pipe-dot.is-active {
+  opacity: 1;
+  background: var(--grad);
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+.pipe-dot.is-active { animation: pipeDotPulse 1.8s ease-out infinite; }
+.pipe-dot:hover { transform: scale(1.35); opacity: 1; }
+@keyframes pipeDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6), 0 0 10px rgba(168, 85, 247, 0.6); }
+  100% { box-shadow: 0 0 0 12px rgba(34, 211, 238, 0), 0 0 10px rgba(168, 85, 247, 0.6); }
 }
 
 /* ---------- 4. Buttons, navbar ---------- */
@@ -279,6 +342,7 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 .nav-inner {
+  position: relative;
   max-width: 1180px;
   margin: 0 auto;
   height: 74px;

@@ -6,7 +6,7 @@ Built with React 18 (loaded from a CDN, no build step) and hand-written CSS.
 ## Highlights
 
 - Animated hero with a typing role line, floating tech chips, and a gradient-framed photo
-- Sticky glass navbar with scroll-spy, scroll progress bar, and mobile menu
+- Sticky glass navbar with scroll-spy, a pipeline-style scroll progress bar (one stage per section), and mobile menu
 - Light / dark theme toggle (follows your OS theme until you pick one; remembered in `localStorage`)
 - About section with an "editor window" intro card and career objective
 - Skills grouped into Cloud & DevOps, Programming & Web, and Systems & Tools, with animated bars
