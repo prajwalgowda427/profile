@@ -1,32 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prajwal S – Professional Profile</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Prajwal S — Software Developer &amp; IT Professional</title>
+  <meta name="description" content="Portfolio of Prajwal S — Software Developer and IT professional with hands-on experience in Java, Spring Boot, AWS, Linux, Docker, and cloud infrastructure.">
+  <meta name="theme-color" content="#06060c">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Set the theme before first paint so there is no flash -->
+  <script>
+    (function () {
+      try {
+        var key = 'profile-theme';
+        var html = document.documentElement;
+        var saved = localStorage.getItem(key);
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        html.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Background -->
-  <div class="bg-container">
+  <!-- Animated background -->
+  <div class="bg-container" aria-hidden="true">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
-    <div class="conic-glow"></div>
-    <div class="dots-bg"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
   </div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- React Root -->
   <div id="root"></div>
 
+  <noscript>
+    <div class="noscript">
+      <h1>Prajwal S</h1>
+      <p>Software Developer &amp; IT Professional — Bengaluru, India</p>
+      <p>Please enable JavaScript to view this portfolio, or reach me at
+        <a href="mailto:prajwalgowda427@gmail.com">prajwalgowda427@gmail.com</a>.</p>
+    </div>
+  </noscript>
+
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script>window.React || document.write('<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"><\/script>');</script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script>window.ReactDOM || document.write('<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"><\/script>');</script>
   <script src="script.js"></script>
 </body>
 </html>
