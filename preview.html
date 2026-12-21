@@ -1608,12 +1608,16 @@ a.contact-tile:hover {
 
 @media (max-width: 980px) {
   .hero { padding-top: 7.5rem; min-height: 0; }
-  .hero-inner { grid-template-columns: 1fr; gap: 3.5rem; }
-  .hero-copy { text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .hero-desc { margin-left: auto; margin-right: auto; }
-  .hero-actions, .hero-meta { justify-content: center; }
-  .hero-role { justify-content: center; }
-  .hero-visual { width: min(78vw, 360px); margin-bottom: 1rem; }
+  /* Single-column hero: place the portrait directly under the typed role line */
+  .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+  .hero-copy { display: contents; }
+  .hero-badge { order: 1; }
+  .hero-title { order: 2; }
+  .hero-role { order: 3; justify-content: center; }
+  .hero-visual { order: 4; width: min(78vw, 360px); margin: 0.4rem 0 2rem; }
+  .hero-desc { order: 5; margin-left: auto; margin-right: auto; }
+  .hero-actions { order: 6; justify-content: center; }
+  .hero-meta { order: 7; justify-content: center; }
   .stats-bar { margin-top: 3.5rem; }
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-visual { max-width: 620px; }
